@@ -176,7 +176,7 @@
   }
 
   /* PLAY BY PLAY */
-  .pbp-section { padding: 44px 0 48px; border-bottom: 1px solid var(--border); }
+  .pbp-section { padding: 44px 0 72px; }
   .pbp-head { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 22px; }
   .pbp-head .section-tag { margin-bottom: 0; font-weight: 400; }
   .pbp-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -254,6 +254,27 @@
     padding: 3px 9px; border-radius: 100px; color: var(--accent);
     border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
   }
+  /* SPOTLIGHT: three headline items per stage in the play-by-play panel, the rest in one line */
+  .pbp-card.foundations { --phase: var(--tl-foundations); }
+  .pbp-card.ai { --phase: var(--tl-ai); }
+  .pbp-card.pbr { --phase: var(--tl-pbr); }
+  .pbp-lead { font-size: 15px; color: var(--text); margin-bottom: 18px; }
+  .pbp-spot { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .pbp-spot li { border: 1px solid var(--border); border-radius: 8px; padding: 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--phase) 13%, var(--bg-alt)), var(--bg-alt) 62%); }
+  .pbp-ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; flex: 0 0 38px;
+    background: color-mix(in srgb, var(--phase) 12%, var(--bg-alt)); border: 1px solid color-mix(in srgb, var(--phase) 45%, var(--border)); }
+  .pbp-ico svg { width: 19px; height: 19px; fill: none; stroke: var(--phase); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pbp-spot strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+  .pbp-spot small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--text-dim); }
+  .pbp-also { font-size: 13px; color: var(--text-dim); }
+  .pbp-also b { color: var(--text); font-weight: 600; }
+  .pbp-card.on.anim .pbp-spot li { animation: pbpIn .45s ease-out both; animation-delay: var(--d); }
+  @media (max-width: 620px) {
+    .pbp-spot { grid-template-columns: 1fr; gap: 10px; }
+    .pbp-spot li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+    .pbp-ico { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pbp-card.on.anim .pbp-spot li { animation: none; } }
 </style>
 </head>
 <body>
@@ -314,116 +335,9 @@
     </div>
   </section>
 
-  <section class="timeline-section">
-    <div class="section-tag">The mapping</div>
-
-    <div class="tl">
-
-      <div class="tl-item foundations">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY23 Q2 – Q4</span><span class="tl-phase-chip">Foundations</span></div>
-          <h4>Foundation, KPI Reporting &amp; Early Self-Service</h4>
-          <p>Early features centred on introducing ThoughtSpot AI-based self-service analytics, executive KPI metrics, data integration, security, asset management reporting, proactive issue support and operational reporting, establishing DSI as a central analytics capability supporting the employee device and IT support organisation with trusted reporting, early self-service analytics and business-facing dashboards.</p>
-          <p class="biz-line"><b>For the business:</b> One trusted view of device and support KPIs for leaders, plus asset reporting to manage fleet cost.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>World-class device experience</li><li>Smarter refresh and lower cost</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item foundations">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY24 Q1 – Q2</span><span class="tl-phase-chip">Foundations</span></div>
-          <h4>Trusted Data Foundations &amp; Governance</h4>
-          <p>The roadmap expanded into establishing standards around Snowflake data ingestion, data governance, Data Diet (retiring unused tables and reports), dbt migration, SAP BusinessObjects retirement, proactive support and stakeholder data requests, shifting DSI from reporting delivery into a more mature data product and operations capability, with stronger data foundations and reduced reporting risk.</p>
-          <p class="biz-line"><b>For the business:</b> Governed, reliable data that every device decision could stand on.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>All five priorities (enabler)</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item foundations">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY24 Q3 – Q4</span><span class="tl-phase-chip">Foundations</span></div>
-          <h4>Operational Excellence &amp; Scale</h4>
-          <p>Focus moved to a Power BI workspace audit, automated data-driven alerts, dbt integration with pipeline monitoring, ThoughtSpot expansion, KPI dashboard simplification and Snowflake resiliency, improving reliability, scalability and adoption of analytics products while reducing manual effort, dashboard sprawl and operational risk.</p>
-          <p class="biz-line"><b>For the business:</b> Automated alerts flagged issues early, and simpler KPI dashboards made them faster to act on.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>Proactive support</li><li>All five priorities (enabler)</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item foundations">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY25 Q1 – Q2</span><span class="tl-phase-chip">Foundations</span></div>
-          <h4>KPI Maturity &amp; Platform Simplification</h4>
-          <p>Features focused on KPI consistency, strategic and operational dashboard updates, OS security compliance tracking, Mac data collection, ThoughtSpot adoption and removing Google Cloud Platform (GCP) dependencies, strengthening DSI's role as a trusted decision-support function by improving KPI accuracy, simplifying data environments and supporting cross-platform operational insights.</p>
-          <p class="biz-line"><b>For the business:</b> OS security compliance tracked across the fleet, with Mac data alongside Windows for one cross-platform view.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>Secure, compliant fleet</li><li>World-class device experience</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item ai">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY25 Q4</span><span class="tl-phase-chip">AI-enabled</span></div>
-          <h4>Automation &amp; AI-Assisted Analytics</h4>
-          <p>The roadmap included data pipeline security, AI service desk (Aisera) workflow integration, KPI development &amp; automation for the Cisco User Experience Insights Center portal, the transition of the My Teams device portal (where managers can see laptop and mobile device spend for their direct teams) to Power BI, support case AI summaries and data quality analysis, beginning the move from traditional BI into AI-assisted analytics, automated executive insights and more proactive data quality management.</p>
-          <p class="biz-line"><b>For the business:</b> AI summaries of support cases sped up issue detection, and managers could see device spend for their teams.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>Proactive support</li><li>Smarter refresh and lower cost</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item ai">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY26 Q1</span><span class="tl-phase-chip">AI-enabled</span></div>
-          <h4>AI Decision Support &amp; Device Intelligence</h4>
-          <p>Major features included AI-enabled Support Case Q&amp;A, an internal AI analytics assistant (plain-English Q&amp;A over team data), monthly case summarisation, a Device Performance Score (one health score per laptop), a Data Quality KPI, disaster recovery and crisis prevention operational procedures, and reasoning modules for performance-based laptop refresh (replacing laptops on measured performance, not age), creating the foundation for AI-enabled decision support, proactive insights and performance-based refresh recommendations.</p>
-          <p class="biz-line"><b>For the business:</b> One health score per laptop, plain-English answers on support cases, and the logic to refresh on performance, not age.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>World-class device experience</li><li>Proactive support</li><li>Smarter refresh and lower cost</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item pbr">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY26 Q2</span><span class="tl-phase-chip">Predict &amp; Prescribe Decisioning</span></div>
-          <h4>Predictive &amp; Prescriptive Analytics</h4>
-          <p>Features focused on laptop refresh recommendations, forecasting, app utilisation discovery, Click2Chat (live chat support) KPI dashboards, AI assistant accuracy and a Snowflake staging (pre-production) environment, expanding DSI into predictive and prescriptive analytics that supported better stock planning, laptop recommendation logic and service channel visibility.</p>
-          <p class="biz-line"><b>For the business:</b> Laptop refresh recommendations and forecasting for better stock planning, plus visibility of the live chat support channel.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>Smarter refresh and lower cost</li><li>Proactive support</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item pbr">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY26 Q3</span><span class="tl-phase-chip">Predict &amp; Prescribe Decisioning</span></div>
-          <h4>AI Scale, Resiliency &amp; Performance-Based Refresh Expansion</h4>
-          <p>The roadmap included AI-written summaries of Windows device KPIs, data quality KPIs for support ticket data, AI assistant resiliency, performance-based refresh app utilisation, dbt documentation for data lineage and discovery, device management platform (Fleet) migration and AI-enabled dashboard creation, maturing the AI and refresh roadmap while improving data lineage, resiliency, observability and the speed to generate insight.</p>
-          <p class="biz-line"><b>For the business:</b> AI-written summaries of Windows device KPIs, and app usage added to refresh decisions.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>World-class device experience</li><li>Smarter refresh and lower cost</li></ul>
-        </div>
-      </div>
-
-      <div class="tl-item pbr">
-        <span class="tl-dot"></span>
-        <div class="tl-card">
-          <div class="tl-meta"><span class="tl-quarter">FY26 Q4</span><span class="tl-phase-chip">Predict &amp; Prescribe Decisioning</span></div>
-          <h4>Persona-Based Decisioning &amp; AI-Enabled BI</h4>
-          <p>Features included performance-based refresh user persona profiles (matching laptop specs to how people work), Splunk device observability ingestion, laptop forecasting, app utilisation expansion, AI-enabled BI, endpoint backup (Druva) dashboards and continued data quality KPIs, moving toward a richer, persona-based decisioning model that combined performance, app usage, forecasting and AI-enabled analytics to improve refresh strategy and investment planning.</p>
-          <p class="biz-line"><b>For the business:</b> Laptop specs matched to how people work, device observability data for earlier fixes, and endpoint backup visibility.</p>
-          <ul class="biz-tags" aria-label="Device Experience priorities served"><li>Employee productivity</li><li>Smarter refresh and lower cost</li><li>Secure, compliant fleet</li><li>Proactive support</li></ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <footer>
     <span><a href="https://adamaziz1979.github.io/AdamAziz_DataProfessional/" target="_blank" rel="noopener">Adam Aziz — Data Analytics &amp; AI Leader</a></span>
-    <span>Data Strategy & Evolution mapping, reference view · 10-Sep-2026</span>
+    <span>Data Strategy & Evolution mapping summarised from written Agile epics, features and stories</span>
   </footer>
 
 </div>
@@ -441,54 +355,63 @@
     { q: "FY23 Q2 – Q4", p: "foundations", s: "KPI reporting", t: "Foundation, KPI Reporting & Early Self-Service",
       b: ["World-class device experience", "Smarter refresh and lower cost"],
       d: "One trusted view of device and support KPIs for leaders, plus asset reporting to manage fleet cost.",
+      sp: [[0, "Staff answer their own data questions", "ai"], [1, "Trusted reporting for leaders", "chart"], [4, "Visibility of the device fleet", "laptop"]],
       ic: "M4 20V11 M10 20V5 M16 20V14 M2.5 20.5h19",
       i: ["ThoughtSpot AI-based self-service analytics", "Executive KPI metrics", "Data integration", "Security", "Asset management reporting", "Proactive issue support", "Operational reporting"],
       o: "DSI became a central analytics capability, with trusted reporting, early self-service analytics and business-facing dashboards." },
     { q: "FY24 Q1 – Q2", p: "foundations", s: "Data governance", t: "Trusted Data Foundations & Governance",
       b: ["All five priorities (enabler)"],
       d: "Governed, reliable data that every device decision could stand on.",
+      sp: [[1, "Stronger data foundations", "shield"], [2, "Retiring unused tables and reports", "trash", "Data Diet"], [4, "Less reporting risk", "check"]],
       ic: "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4",
       i: ["Snowflake data ingestion standards", "Data governance", "Data Diet (retiring unused tables and reports)", "dbt migration", "SAP BusinessObjects retirement", "Proactive support", "Stakeholder data requests"],
       o: "DSI shifted from reporting delivery to a data product and operations capability, with stronger foundations and less reporting risk." },
     { q: "FY24 Q3 – Q4", p: "foundations", s: "Operational scale", t: "Operational Excellence & Scale",
       b: ["Proactive support", "All five priorities (enabler)"],
       d: "Automated alerts flagged issues early, and simpler KPI dashboards made them faster to act on.",
+      sp: [[1, "Less manual effort", "bell"], [4, "Less dashboard sprawl", "grid"], [5, "Lower operational risk", "db"]],
       ic: "M12 2.5v3.5 M12 18v3.5 M2.5 12H6 M18 12h3.5 M5.3 5.3l2.5 2.5 M16.2 16.2l2.5 2.5 M5.3 18.7l2.5-2.5 M16.2 7.8l2.5-2.5 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8",
       i: ["Power BI workspace audit", "Automated data-driven alerts", "dbt integration with pipeline monitoring", "ThoughtSpot expansion", "KPI dashboard simplification", "Snowflake resiliency"],
       o: "Better reliability, scale and adoption, with less manual effort, dashboard sprawl and operational risk." },
     { q: "FY25 Q1 – Q2", p: "foundations", s: "KPI maturity", t: "KPI Maturity & Platform Simplification",
       b: ["Secure, compliant fleet", "World-class device experience"],
       d: "OS security compliance tracked across the fleet, with Mac data alongside Windows for one cross-platform view.",
+      sp: [[0, "More accurate KPIs", "check"], [2, "Compliance tracked across the fleet", "shield"], [3, "Cross-platform insights", "laptop"]],
       ic: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9 M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2",
       i: ["KPI consistency", "Strategic and operational dashboard updates", "OS security compliance tracking", "Mac data collection", "ThoughtSpot adoption", "Removing Google Cloud Platform (GCP) dependencies"],
       o: "A trusted decision-support function: more accurate KPIs, simpler data environments and cross-platform insights." },
     { q: "FY25 Q4", p: "ai", s: "AI-assisted", t: "Automation & AI-Assisted Analytics",
       b: ["Proactive support", "Smarter refresh and lower cost"],
       d: "AI summaries of support cases sped up issue detection, and managers could see device spend for their teams.",
+      sp: [[4, "A faster read of support issues", "doc"], [3, "Managers see laptop and mobile device spend for their direct teams", "laptop"], [1, "", "chat"]],
       ic: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z M19 3v4 M17 5h4",
       i: ["Data pipeline security", "AI service desk (Aisera) workflow integration", "KPI development & automation for the Cisco User Experience Insights Center portal", "Transition of the My Teams device portal to Power BI", "Support case AI summaries", "Data quality analysis"],
       o: "The move from traditional BI to AI-assisted analytics, automated executive insights and proactive data quality began." },
     { q: "FY26 Q1", p: "ai", s: "AI decision support", t: "AI Decision Support & Device Intelligence",
       b: ["World-class device experience", "Proactive support", "Smarter refresh and lower cost"],
       d: "One health score per laptop, plain-English answers on support cases, and the logic to refresh on performance, not age.",
+      sp: [[3, "One health score per laptop", "gauge"], [1, "Plain-English Q&A over team data", "ai"], [6, "Replacing laptops on measured performance, not age", "refresh"]],
       ic: "M4 5h16v11H10l-5 4v-4H4z M8 10h8 M8 13h5",
       i: ["AI-enabled Support Case Q&A", "Internal AI analytics assistant", "Monthly case summarisation", "Device Performance Score", "Data Quality KPI", "Disaster recovery and crisis prevention operational procedures", "Performance-based laptop refresh reasoning modules"],
       o: "The foundation for AI-enabled decision support, proactive insights and performance-based refresh recommendations." },
     { q: "FY26 Q2", p: "pbr", s: "Predictive", t: "Predictive & Prescriptive Analytics",
       b: ["Smarter refresh and lower cost", "Proactive support"],
       d: "Laptop refresh recommendations and forecasting for better stock planning, plus visibility of the live chat support channel.",
+      sp: [[0, "Laptop recommendation logic", "refresh"], [1, "Better stock planning", "trend"], [3, "Service channel visibility", "chat"]],
       ic: "M3 17l6-6 4 4 8-8 M15 7h6v6",
       i: ["Laptop refresh recommendations", "Forecasting", "App utilisation discovery", "Click2Chat (live chat support) KPI dashboards", "AI assistant accuracy", "Snowflake staging (pre-production) environment"],
       o: "Predictive and prescriptive analytics: better stock planning, laptop recommendation logic and service channel visibility." },
     { q: "FY26 Q3", p: "pbr", s: "AI at scale", t: "AI Scale, Resiliency & Performance-Based Refresh Expansion",
       b: ["World-class device experience", "Smarter refresh and lower cost"],
       d: "AI-written summaries of Windows device KPIs, and app usage added to refresh decisions.",
+      sp: [[0, "Faster speed to insight", "doc"], [3, "App usage added to refresh decisions", "grid"], [6, "", "ai"]],
       ic: "M12 3l9 5-9 5-9-5z M3 12.5l9 5 9-5 M3 16.5l9 5 9-5",
       i: ["AI-written summaries of Windows device KPIs", "Data quality KPIs for support ticket data", "AI assistant resiliency", "Performance-based refresh app utilisation", "dbt documentation for data lineage and discovery", "Device management platform (Fleet) migration", "AI-enabled dashboard creation"],
       o: "A more mature AI and refresh roadmap, with better data lineage, resiliency, observability and speed to insight." },
     { q: "FY26 Q4", p: "pbr", s: "Persona decisioning", t: "Persona-Based Decisioning & AI-Enabled BI",
       b: ["Employee productivity", "Smarter refresh and lower cost", "Secure, compliant fleet", "Proactive support"],
       d: "Laptop specs matched to how people work, device observability data for earlier fixes, and endpoint backup visibility.",
+      sp: [[0, "Matching laptop specs to how people work", "user"], [1, "Device health data for earlier fixes", "eye"], [2, "Better investment planning", "trend"]],
       ic: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5",
       i: ["Performance-based refresh user persona profiles", "Splunk device observability ingestion", "Laptop forecasting", "App utilisation expansion", "AI-enabled BI", "Endpoint backup (Druva) dashboards", "Continued data quality KPIs"],
       o: "Persona-based decisioning that combines performance, app usage, forecasting and AI to improve refresh strategy and investment planning." }
@@ -502,6 +425,24 @@
   var NS = "http://www.w3.org/2000/svg", DIM = "#2f3644", PANEL = "#151a24";
   var cur = 0, playing = false, ended = false, timer = 0, raf = 0, V = null, touched = false;
 
+  var IC = {
+    ai: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
+    chat: "M4 5h16v11H10l-5 4v-4H4z M8 9.5h8 M8 12.5h5",
+    doc: "M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5",
+    gauge: "M4 17a8 8 0 1 1 16 0 M12 17l4-6",
+    check: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 12l3 3 5-6",
+    shield: "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z",
+    refresh: "M5 11a7 7 0 0 1 12-4l2 2 M19 5v4h-4 M19 13a7 7 0 0 1-12 4l-2-2 M5 19v-4h4",
+    chart: "M4 20V11 M10 20V5 M16 20V14 M2.5 20.5h19",
+    laptop: "M5 6h14v9H5z M3 18h18",
+    bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0",
+    grid: "M4 4h7v7H4z M13 4h7v4h-7z M13 10h7v10h-7z M4 13h7v7H4z",
+    db: "M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6 M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3",
+    trash: "M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13 M10 11v5 M14 11v5",
+    trend: "M3 17l6-6 4 4 8-8 M15 7h6v6",
+    user: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5",
+    eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"
+  };
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function f(n) { return n.toFixed(1); }
@@ -512,8 +453,12 @@
     return '<div class="pbp-card ' + s.p + '" data-k="' + k + '"' + (k ? ' aria-hidden="true"' : '') + '>' +
       '<div class="tl-meta"><span class="tl-quarter">Stage ' + (k + 1) + ' of 9 · ' + esc(s.q) + '</span><span class="tl-phase-chip">' + esc(PH[s.p].name) + '</span></div>' +
       '<h3>' + esc(s.t) + '</h3>' +
-      '<ul class="pbp-chips" aria-label="Roadmap items">' + s.i.map(function (x, j) { return '<li style="--d:' + (0.25 + j * 0.09).toFixed(2) + 's">' + esc(x) + '</li>'; }).join("") + '</ul>' +
-      '<p class="pbp-out"><b>Result:</b> ' + esc(s.o) + '</p>' +
+      '<p class="pbp-lead">' + esc(s.o) + '</p>' +
+      '<ul class="pbp-spot" aria-label="Headline roadmap items">' + s.sp.map(function (p, j) {
+        return '<li style="--d:' + (0.25 + j * 0.12).toFixed(2) + 's"><span class="pbp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + IC[p[2]] + '"/></svg></span>' +
+          '<div><strong>' + esc(p[3] || s.i[p[0]]) + '</strong>' + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</div></li>';
+      }).join("") + '</ul>' +
+      '<p class="pbp-also"><b>Also delivered:</b> ' + s.i.filter(function (x, j) { return !s.sp.some(function (p) { return p[0] === j; }); }).map(esc).join("; ") + '</p>' +
       '<p class="biz-line"><b>For the business:</b> ' + esc(s.d) + '</p>' +
       '<ul class="biz-tags" aria-label="Device Experience priorities served">' + s.b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
   }).join("");
@@ -739,68 +684,10 @@
     var lastW = chart.clientWidth, rt;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; stop(); build(); } }, 150); });
   } catch (err) {
-    chart.innerHTML = '<p style="padding:16px;color:var(--text-dim)">The roadmap animation could not load (' + esc(err.message) + '). The full mapping is below.</p>';
+    chart.innerHTML = '<p style="padding:16px;color:var(--text-dim)">The roadmap animation could not load (' + esc(err.message) + ').</p>';
   }
 })();
 </script>
 
-<script>
-/* The mapping: same scroll animation as the portfolio's track record. With reduced motion, or without script, it shows as written. */
-(function () {
-  var track = document.querySelector('.timeline-section .tl');
-  if (!track) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var steps = Array.prototype.slice.call(track.querySelectorAll('.tl-item'));
-  var spark = document.createElement('span');
-  spark.className = 'tl-spark';
-  spark.setAttribute('aria-hidden', 'true');
-  track.appendChild(spark);
-  track.classList.add('is-anim');
-
-  var section = track.closest('.timeline-section');
-  var fx = [];
-  if ('IntersectionObserver' in window) {
-    section.querySelectorAll('.section-tag, .tl-meta, .tl-card h4, .tl-card p').forEach(function (el) {
-      el.classList.add('fx');
-      fx.push(el);
-    });
-    section.classList.add('fx-ready');
-    var cursor = 0;
-    var io = new IntersectionObserver(function (entries) {
-      var seen = entries.filter(function (e) { return e.isIntersecting; }).sort(function (a, b) {
-        return a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1;
-      });
-      var now = performance.now() / 1000;
-      if (cursor < now) cursor = now;
-      seen.forEach(function (e) {
-        e.target.style.setProperty('--d', Math.min(cursor - now, 2).toFixed(2) + 's');
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-        cursor += 0.1;
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    fx.forEach(function (el) { io.observe(el); });
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var line = window.innerHeight * 0.72;
-    var r = track.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (line - r.top) / r.height));
-    track.style.setProperty('--p', p.toFixed(4));
-    steps.forEach(function (s) { s.classList.toggle('reached', r.top + s.offsetTop + 8 <= line); });
-  }
-  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
-  window.addEventListener('beforeprint', function () {
-    steps.forEach(function (s) { s.classList.add('reached'); });
-    fx.forEach(function (el) { el.classList.add('in'); });
-    track.style.setProperty('--p', 1);
-  });
-  update();
-})();
-</script>
 </body>
 </html>
