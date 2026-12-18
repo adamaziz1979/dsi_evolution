@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Data Strategy Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17191c; --muted:#59616a; --paper:#ffffff; --bg:#f3f5f7;
+  --line:#dfe3e7; --soft:#f8f9fa; --accent:#1f64c8; --accent-soft:#eaf1fb; --link:#174f85;
+  --green:#236b45; --greenbg:#eaf5ee; --orange:#8a5b00; --orangebg:#fff4dc; --red:#8b2f2f; --redbg:#faecec;
+  --hero:#1a2942; --hero-accent:#4f9dff; --panel:#213354; --track:#e6eaee;
+}
+@media screen{
+html[data-theme="dark"]{--ink:#eceff2;--muted:#aab2ba;--paper:#15181b;--bg:#0c0e10;--line:#2e3338;--soft:#1e2226;--accent:#6aa8f0;--accent-soft:#16263d;--link:#9ec5ec;--green:#8fd4a8;--greenbg:#143021;--orange:#f0c46a;--orangebg:#33280f;--red:#f0a3a3;--redbg:#341b1b;--panel:#1a2b47;--track:#2a3036;color-scheme:dark}
+}
+@media screen and (prefers-color-scheme:dark){
+html:not([data-theme="light"]){--ink:#eceff2;--muted:#aab2ba;--paper:#15181b;--bg:#0c0e10;--line:#2e3338;--soft:#1e2226;--accent:#6aa8f0;--accent-soft:#16263d;--link:#9ec5ec;--green:#8fd4a8;--greenbg:#143021;--orange:#f0c46a;--orangebg:#33280f;--red:#f0a3a3;--redbg:#341b1b;--panel:#1a2b47;--track:#2a3036;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,Aptos,Arial,sans-serif;font-weight:400;line-height:1.58;font-size:1rem}
+main{max-width:1180px;margin:0 auto;background:var(--paper);min-height:100vh}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.hero{position:relative;background:var(--hero);color:#fff;padding:3rem 3.5rem 2.4rem;border-top:7px solid var(--hero-accent)}
+.site-link{position:absolute;top:16px;right:24px;display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;color:#101214;background:var(--hero-accent);text-decoration:none;border-radius:999px;padding:8px 14px;line-height:1}
+.site-link:hover{text-decoration:underline}
+.site-link:focus-visible{outline:3px solid #fff}
+.site-link svg{width:12px;height:12px}
+.eyebrow{font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:#c7ccd2;font-weight:600}
+h1{font-size:2.3rem;line-height:1.12;margin:.5rem 0 .6rem;font-weight:700}
+h1 span{color:var(--hero-accent)}
+.hero .sub{max-width:52rem;color:#d4d8dc;margin:0}
+.hero .meta{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:1.4rem;font-size:.75rem;font-weight:300;color:#b8bec5}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--paper);padding:.2rem 3.4rem;border-bottom:1px solid var(--line);display:flex;gap:.2rem 1.1rem;flex-wrap:wrap}
+.nav a{font-size:.78rem;color:var(--ink);text-decoration:none;font-weight:600;padding:.75rem 0;display:inline-block}
+.nav a:hover{text-decoration:underline}
+
+section{padding:3rem 3.5rem .5rem}
+h2{font-size:1.65rem;font-weight:700;margin:0 0 1rem;border-bottom:2px solid var(--line);padding-bottom:.55rem}
+h3{font-size:1.1rem;font-weight:700;margin:2.2rem 0 .6rem}
+p{margin:.5rem 0 .8rem;max-width:46rem}
+.small{font-size:.78rem;font-weight:300;color:var(--muted)}
+ul{margin:.4rem 0 0;padding-left:1.15rem}
+li{margin:.4rem 0}
+.src{font-size:.75rem;font-weight:300;color:var(--muted)}
+.k{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.35rem}
+
+.thesis{background:var(--panel);color:#eef0f2;border-left:7px solid var(--hero-accent);border-radius:10px;padding:1.4rem 1.6rem;font-size:1rem}
+.thesis .k{color:#aeb5bc}
+.thesis p{max-width:none;margin:0}
+.thesis strong{color:#8ec0ff;font-weight:600}
+
+.badge{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.strong{color:var(--green);background:var(--greenbg)}
+.partial{color:var(--orange);background:var(--orangebg)}
+.gap{color:var(--red);background:var(--redbg)}
+
+/* five tiles */
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2.6rem}
+.tile{display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:1.1rem 1rem;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--accent)}
+.tile .n{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.tile .t{font-weight:700}
+.tile .q{font-size:.82rem;font-weight:300;color:var(--muted);flex:1}
+
+/* point detail */
+details.pt{border:1px solid var(--line);border-radius:10px;margin:0 0 1.4rem;background:var(--paper)}
+details.pt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;min-height:44px}
+details.pt>summary::-webkit-details-marker{display:none}
+details.pt>summary .n{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+html[data-theme="dark"] details.pt>summary .n{color:#0c0e10}
+@media screen and (prefers-color-scheme:dark){html:not([data-theme="light"]) details.pt>summary .n{color:#0c0e10}}
+details.pt>summary .t{font-weight:700;font-size:1.08rem;flex:1}
+details.pt>summary::after{content:"";flex:none;width:.55rem;height:.55rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 .3rem .2rem}
+details.pt[open]>summary::after{transform:rotate(-135deg);margin-bottom:-.2rem}
+.pt .body{padding:0 1.2rem 1.2rem}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.2rem}
+.col{border-radius:8px;padding:1rem 1.1rem}
+.col.tpl{background:var(--soft)}
+.col.ev{background:var(--accent-soft)}
+.col .q{font-weight:600;margin:.1rem 0 .5rem}
+.col ul{font-size:.9rem}
+.say{margin:1rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--accent);background:var(--soft);font-size:.92rem;border-radius:0 8px 8px 0}
+.say .k{margin-bottom:.15rem}
+
+/* roadmap */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.ph{border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;background:var(--soft)}
+.ph .t{font-weight:700;margin-bottom:.3rem}
+.ph .arrow{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.7rem 0 .2rem}
+.ph .when{font-size:.8rem;font-weight:300;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* matrix */
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.86rem;table-layout:fixed}
+th{background:var(--soft);text-align:left;font-size:.76rem;font-weight:600;padding:.6rem;border:1px solid var(--line)}
+td{padding:.6rem;border:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.matrix th.p,.matrix td.p{text-align:center;width:11%}
+.matrix td.when{width:13%;white-space:nowrap;color:var(--muted)}
+.matrix .dot{display:inline-block;width:1rem;height:1rem;border-radius:50%;background:var(--accent);vertical-align:middle}
+.matrix td.off .dot{background:none;border:1.5px solid var(--line)}
+.matrix tfoot td{font-weight:700;background:var(--soft)}
+.matrix tfoot td.zero{color:var(--red)}
+
+.bars{display:grid;gap:.7rem;margin:1rem 0 1.6rem;max-width:44rem}
+.bar{display:grid;grid-template-columns:6.5rem 1fr 4.2rem;gap:.8rem;align-items:center;font-size:.86rem}
+.bar .track{height:.9rem;background:var(--track);border-radius:999px;overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--accent);border-radius:999px}
+.bar .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.bar.zero .v{color:var(--red)}
+
+.callout{margin:1.2rem 0;padding:1rem 1.2rem;border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.callout ul{margin:0}
+
+.thin{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--orange);background:var(--orangebg);border-radius:999px;padding:2px 7px;margin-left:.3rem;white-space:nowrap}
+.dmbok th:first-child,.dmbok td:first-child{width:32%}
+.dmbok td:first-child{font-weight:600}
+
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.g{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:.9rem 1.1rem}
+.g .t{font-weight:700;margin-bottom:.2rem}
+.g p{margin:0;font-size:.9rem}
+.g.wide{grid-column:1/-1}
+
+.refs{margin:1.2rem 0 .5rem;padding:.7rem .9rem;border-left:4px solid var(--line);background:var(--soft);font-size:.74rem;font-weight:300;color:var(--muted);line-height:1.9}
+.refs strong{font-weight:600}
+.refs .sep{margin:0 .35rem}
+.reflist td:first-child{width:17%;font-weight:600}
+.reflist td:nth-child(2){width:43%}
+
+.top{display:block;text-align:right;font-size:.74rem;margin:.4rem 0 0}
+.top a{color:var(--muted);text-decoration-thickness:1px;display:inline-block;padding:.6rem 0}
+.footer{padding:2rem 3.5rem 3rem;font-size:.76rem;font-weight:300;color:var(--muted);border-top:1px solid var(--line);margin-top:2.5rem}
+.footer p{max-width:none}
+
+@media (max-width:900px){
+  .five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.phases{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .hero{padding:1.6rem 1.2rem 1.6rem}
+  .site-link{position:static;margin-bottom:1rem;padding:17px 16px}
+  h1{font-size:1.7rem}
+  .nav{position:static;padding:.2rem 1.2rem}
+  section{padding:2rem 1.2rem .4rem}
+  .footer{padding:1.6rem 1.2rem 2.4rem}
+  .five,.gaps{grid-template-columns:1fr}
+  .tile{min-height:44px}
+  .pt .body{padding:0 .8rem .9rem}
+  details.pt>summary{padding:.8rem .8rem;flex-wrap:wrap}
+  .bar{grid-template-columns:5.6rem 1fr 3.6rem;gap:.5rem}
+  /* tables become stacked cards */
+  table,thead,tbody,tfoot,tr,td,th{display:block}
+  thead,.matrix tfoot{display:none}
+  tr{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin-bottom:.7rem}
+  td{border:0;padding:.15rem 0;width:auto !important}
+  .matrix td.when{font-size:.76rem}
+  .matrix td.stage{font-weight:600;margin-bottom:.4rem}
+  .matrix td.p{display:inline-block;text-align:left;margin:.15rem .3rem .15rem 0}
+  .matrix td.off{display:none}
+  .matrix td.on .dot{display:none}
+  .matrix td.on .sr{position:static;width:auto;height:auto;clip:auto;font-size:.72rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;display:inline-block}
+  .dmbok td:first-child,.reflist td:first-child{margin-bottom:.15rem}
+  .reflist td:first-child{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .reflist td a{display:inline-block;padding:.75rem 0}
+  .refs a{display:inline-block;padding:.75rem 0}
+  .top a{padding:.85rem 0}
+  .hide-phone{display:none}
+}
+@media print{
+  .nav,.top,.site-link{display:none}
+  body{background:#fff}
+  details.pt,.g,.ph,.tile,tr,.thesis,.callout{break-inside:avoid}
+}
+.col.ev .sub{font-size:.8rem;font-weight:700;margin:1rem 0 .1rem}
+.col.ev .k+.sub{margin-top:.3rem}
+.new{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--green);background:var(--greenbg);border-radius:999px;padding:2px 7px;margin-left:.3rem;white-space:nowrap}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:start;margin:.6rem 0 1.4rem}
+.pair h3{margin-top:1.6rem}
+.pair .bars{margin-bottom:.6rem}
+details.why{margin:-.4rem 0 1.4rem;font-size:.84rem}
+details.why>summary{cursor:pointer;color:var(--link);padding:.75rem 0;min-height:44px;display:inline-block}
+details.why ul{list-style:none;padding:0;margin:.2rem 0 0}
+details.why li{padding:.55rem 0;border-top:1px solid var(--line)}
+details.why li strong{display:block;font-weight:600}
+details.why em{font-style:normal;font-weight:600}
+details.why .w{color:var(--muted)}
+@media (max-width:900px){.pair{grid-template-columns:1fr}}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;border-bottom:2px solid var(--line);padding-bottom:.55rem}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{border:0;margin:0;padding:0}
+details.sec>summary::after{content:"";flex:none;width:.7rem;height:.7rem;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 .5rem .3rem}
+details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-.3rem}
+details.sec[open]>summary{margin-bottom:1.2rem}
+details.sec[open]{padding-bottom:1.5rem}
+section{padding-top:1.6rem}
+.tgl{margin-left:auto;align-self:center;min-height:2.75rem;padding:0 1rem;font-size:.78rem;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.tgl:hover{border-color:var(--accent)}
+.tgl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:767px){section{padding-top:1.1rem}.tgl{margin:.3rem 0 .5rem}}
+@media print{.tgl{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+
+<header class="hero">
+  <a class="site-link" href="https://www.hays.com.au/job-detail/head-of-data--nsw---sydney-cbd_3033679" target="_blank" rel="noopener" title="Hays job listing: Head of Data, NSW, Sydney CBD, Ref 3033679">hays.com.au: Ref 3033679
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  <div class="eyebrow">Interview preparation • Sydney, Australia</div>
+  <h1>Data Strategy Prep: <span>Head of Data &amp; Analytics</span></h1>
+  <p class="sub">A 5 point Data Strategy template, set beside your Master Resume, STAR Skills and Data Strategy &amp; Evolution page. Hays role, client in Healthcare &amp; Medical, not named.</p>
+  <div class="meta">
+    <span>Prepared 18 Dec 2026 • v1.4</span>
+    <span>Candidate: Adam Aziz</span>
+    <span>Salary: $185,000 + super</span>
+    <span>Match labels: Strong match, Partial, Gap</span>
+  </div>
+</header>
+
+<nav class="nav" aria-label="On this page">
+  <a href="#what">What is a Data Strategy?</a>
+  <a href="#five">The 5 points</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#side">Side by side</a>
+  <a href="#dmbok">DAMA DMBOK map</a>
+  <a href="#gaps">Gaps to handle</a>
+  <a href="#refs">References</a>
+  <button type="button" id="toggleAll" class="tgl" aria-pressed="false">Expand all</button>
+</nav>
+
+<section id="what">
+  <details class="sec" open><summary><h2>What is a Data Strategy?</h2></summary>
+  <div class="thesis">
+    <div class="k">Definition</div>
+    <p>A data strategy is the plan for how an organisation uses data to reach its <strong>business goals</strong>. It starts with the <strong>decisions and outcomes</strong> that matter most, then sets out what must be true to support them: data people trust, a platform that scales, analytics and AI that reach the decision, and a team and operating model to run it. It names <strong>owners, priorities and measures</strong>, and it is staged as a roadmap so value lands early and each phase de-risks the next. It is a business plan for data, not a technology shopping list.</p>
+  </div>
+  <div class="say"><div class="k">Say it in one sentence</div>"A data strategy is a business plan for data: start with the decisions that matter, then build the trust, platform, insight and team to support them, which is how I took Cisco's analytics from fragmented reporting to AI-enabled decisioning."</div>
+  <div class="refs"><strong>References:</strong>
+    <a target="_blank" rel="noopener" href="https://www.ibm.com/think/topics/data-strategy" title="What Is Data Strategy?, IBM Think">IBM: data strategy defined</a><span class="sep">|</span>
+    <a target="_blank" rel="noopener" href="https://aws.amazon.com/what-is/data-strategy/" title="What is Data Strategy?, Amazon Web Services">AWS: data strategy explained</a><span class="sep">|</span>
+    <a target="_blank" rel="noopener" href="https://hbr.org/2017/05/whats-your-data-strategy" title="What's Your Data Strategy?, DalleMule and Davenport, Harvard Business Review, May to June 2017">HBR: defence and offence</a>
+  </div>
+  </details>
+</section>
+
+<section id="five">
+  <details class="sec"><summary><h2>The 5 point template</h2></summary>
+  <p class="small">Each point sets the template beside your evidence.</p>
+  <div class="five">
+    <a class="tile" href="#p1"><span class="n">1</span><span class="t">Value</span><span class="q">Which decisions will data improve, and how will we know?</span><span><span class="badge strong">Strong match</span></span></a>
+    <a class="tile" href="#p2"><span class="n">2</span><span class="t">Trust</span><span class="q">Can people rely on the numbers, and is the data safe?</span><span><span class="badge strong">Strong match</span> <span class="badge gap">Gap: DMBOK</span></span></a>
+    <a class="tile" href="#p3"><span class="n">3</span><span class="t">Foundations</span><span class="q">Can the platform carry today's load and tomorrow's AI?</span><span><span class="badge partial">Partial</span></span></a>
+    <a class="tile" href="#p4"><span class="n">4</span><span class="t">Insight</span><span class="q">Does the data reach the decision, fast?</span><span><span class="badge strong">Strong match</span></span></a>
+    <a class="tile" href="#p5"><span class="n">5</span><span class="t">Capability</span><span class="q">Who runs it, and will people use it?</span><span><span class="badge partial">Partial</span></span></a>
+  </div>
+
+  <details class="pt" id="p1" open>
+    <summary><span class="n">1</span><span class="t">Value: outcomes and use cases</span><span class="badge strong">Strong match</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Which decisions will data improve, and how will we know?</p>
+          <ul>
+            <li>Link to the organisation's strategy</li>
+            <li>A ranked use case backlog (value vs effort)</li>
+            <li>A success KPI and target per use case</li>
+            <li>An executive sponsor</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>Owned a multi-year analytics roadmap across KPIs, self-service, AI-enabled insights, data quality, governance, forecasting and commercial decisioning</li>
+            <li>$11M+ business value cases for IT programs, for senior leaders</li>
+            <li>$4.3M in productivity hours saved across 34.4K employees, through root-cause analysis of device crashes</li>
+            <li>$1M in global asset management charges avoided</li>
+            <li>Business value case accuracy improved by 80%</li>
+            <li>Performance-Based Refresh supports millions in potential asset management savings</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>FY planning themes, Jira Epics each with success metrics, WSJF ranking, quarterly roadmap presented to executives</li>
+            <li>M5 MacBook Air made the standard Mac: meets the needs of 87%+ of Mac users and is 23% cheaper than the M5 14-inch</li>
+            <li>ThoughtSpot capacity case: 2.9x better value, 65% lower cost per million rows</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Stages 7 and 9 on your page end in stock planning and investment planning results</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>"I start with the decision, not the data. Every epic carried a success metric and was ranked with WSJF before it got capacity."</div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span><a target="_blank" rel="noopener" href="https://framework.scaledagile.com/wsjf/" title="Weighted Shortest Job First, Scaled Agile Framework knowledge base (full article needs a login)">Scaled Agile: WSJF</a></div>
+    </div>
+  </details>
+
+  <details class="pt" id="p2" open>
+    <summary><span class="n">2</span><span class="t">Trust: governance, quality and security</span><span class="badge strong">Strong match</span><span class="badge gap">Gap: DMBOK</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Can people rely on the numbers, and is the data safe?</p>
+          <ul>
+            <li>Data owners and stewards</li>
+            <li>Agreed definitions and a catalogue</li>
+            <li>Quality rules and a quality KPI</li>
+            <li>Privacy, security and access controls</li>
+            <li>A framework (DAMA DMBOK)</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>27 service KPIs from 62% to 100% consistent; KPI escalations cut to zero</li>
+            <li>Partnered with governance, privacy and European Works Council stakeholders on responsible employee data use</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>KPI escalations from 3-5 a month to zero; tripwires on variances above 2%</li>
+            <li>Moved data-shaping from BI tools to SQL; consolidated sources into single-source-of-truth views</li>
+            <li>Plain-language data catalogue on consistent templates, with agreed calculations for key measures</li>
+            <li>Leaders decide without 1-2 days of manual validation</li>
+            <li>dbt Docs lineage and catalogue, yaml quality tests, dev to prod release cycle</li>
+            <li>Regular historical data purge to stay within data privacy standards</li>
+            <li>Replaced shared Snowflake credentials with AWS S3 data sharing: disruptions from 1-2 a quarter to zero for 200+ stakeholders</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Established data ownership and stewardship (3 Dec 2026)</li>
+            <li>GRC mapping with Infosec and internal audit (25 Nov and 7 Dec 2026)</li>
+            <li>Stages 2, 4, 6 (Data Quality KPI) and 8 (dbt lineage) on your page</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>Strong on practice, no formal framework. Use the line under the <a href="#dmbok">DAMA DMBOK map</a>.</div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence<span class="sep">|</span><a target="_blank" rel="noopener" href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/" title="DAMA Data Management Body of Knowledge (DAMA-DMBOK), DAMA International">DAMA: DMBOK framework</a></div>
+    </div>
+  </details>
+
+  <details class="pt" id="p3" open>
+    <summary><span class="n">3</span><span class="t">Foundations: platform and architecture</span><span class="badge partial">Partial</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Can the platform carry today's load and tomorrow's AI?</p>
+          <ul>
+            <li>Target architecture</li>
+            <li>Source system integration</li>
+            <li>Warehouse layers</li>
+            <li>Environments and release</li>
+            <li>Resilience and recovery</li>
+            <li>Cost</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>Modernised data foundations across Snowflake and dbt: transformation, lineage, catalogue, quality and release practices</li>
+            <li>Warehouse volume down 42% and 517.2M stagnant rows removed, improving reliability for 200+ internal customers</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>Unused datasets cut from 355 to 205 tables and views</li>
+            <li>dbt and GitHub release cycle: development, peer review, non-prod, yaml quality tests, then production. Fewer redeployments</li>
+            <li>Alation to dbt Docs to get more from existing licences</li>
+            <li>Aligned dashboard refresh schedules with warehouse import timings</li>
+            <li>Device telemetry collected through Splunk OpenTelemetry for Performance-Based Refresh</li>
+            <li>Next stage planned: dbt semantic layers for complex calculations (a plan, not delivered)</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Led data engineers delivering a Snowflake and dbt platform from 25+ source systems via REST APIs (8 Dec 2026)</li>
+            <li>On your page: BusinessObjects retirement (stage 2), GCP removal (stage 4), disaster recovery procedures (stage 6), Snowflake staging environment (stage 7)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>"I made the tooling calls on outcome, maintainability and cost, and led the engineers who built it." <span class="src">You set direction; your lead engineer built it.</span></div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence<span class="sep">|</span><a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a></div>
+    </div>
+  </details>
+
+  <details class="pt" id="p4" open>
+    <summary><span class="n">4</span><span class="t">Insight: BI, analytics and AI</span><span class="badge strong">Strong match</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Does the data reach the decision, fast?</p>
+          <ul>
+            <li>Strategic KPI dashboards</li>
+            <li>Self-service</li>
+            <li>Advanced analytics (forecasting, prediction)</li>
+            <li>AI with guardrails</li>
+            <li>Adoption measures</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>ThoughtSpot from 46 to 196 weekly active users (326%); monthly queries from 8.1K to 19.2K</li>
+            <li>Data requests down 33%; short-term dashboard projects down 67%</li>
+            <li>Power BI dashboards from 70+ to 46</li>
+            <li>AI Assistant: case spike analysis from 4 days to near instant</li>
+            <li>AI token waste down 40%</li>
+            <li>Manual reporting down 65% through BI automation</li>
+            <li>Developed global data visualisation standards</li>
+            <li>Text analytics on quarterly support-case data across 200+ services</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>Power BI workspace health from 60% to 93%</li>
+            <li>Self-service saved an estimated 738 hours and $68.9K a year</li>
+            <li>Tripwire alerts at 2 standard deviations for executives and 1.8 for operations teams</li>
+            <li>Performance-Based Refresh: unsupervised anomaly detection on device telemetry, chosen over supervised ML and GenAI</li>
+            <li>Persona profiles from app utilisation data, using ML clustering</li>
+            <li>Copilot Smart Narratives, Quick Insights and data-driven alerts as a staple on dashboards</li>
+            <li>Tested model tiers against benchmarks and chose Sonnet: match the model to the task</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Automation before AI where the work is deterministic: Asset Management workflow (18 Dec 2026)</li>
+            <li>Phases 2 and 3 on your page, in full</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>"I match the tool to the problem. Rules-based work gets automation; AI goes where the data is rich enough to earn it."</div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence<span class="sep">|</span><a target="_blank" rel="noopener" href="https://hbr.org/2017/05/whats-your-data-strategy" title="What's Your Data Strategy?, DalleMule and Davenport, Harvard Business Review, May to June 2017">HBR: defence and offence</a></div>
+    </div>
+  </details>
+
+  <details class="pt" id="p5" open>
+    <summary><span class="n">5</span><span class="t">Capability: people, operating model and adoption</span><span class="badge partial">Partial</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Who runs it, and will people use it?</p>
+          <ul>
+            <li>Team structure and skills</li>
+            <li>What the central team owns vs self-service</li>
+            <li>Data literacy</li>
+            <li>Change and adoption</li>
+            <li>Ways of working</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>Led a team of analysts, data scientists and engineers</li>
+            <li>Built the foundations for a new data function, 2017 to 2019</li>
+            <li>Built an analyst community across IT with quarterly show-and-share sessions</li>
+            <li>ANZ Mentor of the Quarter, April 2023</li>
+            <li>2x IT Leadership Program Host at Cisco Live, 2024-25</li>
+            <li>Certified SAFe 6 Product Owner/Product Manager; Data Science for Leaders</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>BI data ops strategy: the team owns strategic executive KPI dashboards; short-term reporting goes to self-service</li>
+            <li>Shifted team skills to advanced SQL, Python, data viz and decision-led narratives</li>
+            <li>Built and evolved an agreed mission statement with the team and stakeholders</li>
+            <li>Trained analysts on Power BI Copilot prompts and data-driven alerts</li>
+            <li>ThoughtSpot onboarding: how-to SharePoint pages, videos and support communities for new users</li>
+            <li>Quarterly PI Planning board, sprint tracking and automated weekly progress reports</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Designed the DSI operating model (7 Dec 2026)</li>
+            <li>Led up to 5 (2 engineers, 2 analysts, 1 data scientist) plus up to 3 offshore analysts; hired analysts and engineers (1 Dec 2026)</li>
+            <li>Mentored lead engineers and product owners to lead parts of the work (7 Dec 2026)</li>
+            <li>Adoption campaigns, champions and a power user group, brown-bag sessions for up to 50</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>Lead with the outcomes and the leaders you developed, not the headcount. <span class="src">Team size is modest for a "Head of".</span></div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence</div>
+    </div>
+  </details>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<section id="roadmap">
+  <details class="sec" open><summary><h2>Roadmap: how to stage it</h2></summary>
+  <p>Your Data Strategy &amp; Evolution page already follows the three-phase shape.</p>
+  <div class="phases">
+    <div class="ph"><div class="k">Template phase 1</div><div class="t">Fix the foundations</div><div>Trust, platform, core KPIs</div>
+      <div class="arrow">On your page</div><div>Analytics &amp; data foundations (4 stages)</div><div class="when">FY23 Q2 to FY25 Q2</div></div>
+    <div class="ph"><div class="k">Template phase 2</div><div class="t">Scale and automate</div><div>Self-service, AI-assisted</div>
+      <div class="arrow">On your page</div><div>AI-enabled analytics (2 stages)</div><div class="when">FY25 Q4 to FY26 Q1</div></div>
+    <div class="ph"><div class="k">Template phase 3</div><div class="t">Predict and prescribe</div><div>Decisioning</div>
+      <div class="arrow">On your page</div><div>Performance-based Refresh and persona-based decisioning (3 stages)</div><div class="when">FY26 Q2 to Q4</div></div>
+  </div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a></div>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<section id="side">
+  <details class="sec" open><summary><h2>Side by side: the 5 points vs the 9 stages on your page</h2></summary>
+  <p class="small">This grid covers your Data Strategy &amp; Evolution page only, not your wider evidence. A point is marked where the stage's feature list or result line covers it.</p>
+  <table class="matrix">
+    <thead><tr><th style="width:13%">When</th><th>Stage on your page</th><th class="p">Value</th><th class="p">Trust</th><th class="p">Foundations</th><th class="p">Insight</th><th class="p">Capability</th></tr></thead>
+    <tbody>
+      <tr><td class="when">FY23 Q2-Q4</td><td class="stage">1. Foundation, KPI Reporting &amp; Early Self-Service</td><td class="p on" title="Executive KPI metrics"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="Security; result: trusted reporting"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Data integration"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="ThoughtSpot self-service analytics, operational reporting"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="Result: DSI became a central analytics capability"><span class="dot"></span><span class="sr">Capability</span></td></tr>
+      <tr><td class="when">FY24 Q1-Q2</td><td class="stage">2. Trusted Data Foundations &amp; Governance</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data governance"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Snowflake data ingestion standards, dbt migration"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p off"><span class="dot"></span><span class="sr">Insight: not covered</span></td><td class="p on" title="Result: DSI shifted from reporting delivery to a data product and operations capability"><span class="dot"></span><span class="sr">Capability</span></td></tr>
+      <tr><td class="when">FY24 Q3-Q4</td><td class="stage">3. Operational Excellence &amp; Scale</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Trust: not covered</span></td><td class="p on" title="dbt integration with pipeline monitoring, Snowflake resiliency"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Automated data-driven alerts, KPI dashboard simplification"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="ThoughtSpot expansion; result: better adoption"><span class="dot"></span><span class="sr">Capability</span></td></tr>
+      <tr><td class="when">FY25 Q1-Q2</td><td class="stage">4. KPI Maturity &amp; Platform Simplification</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="KPI consistency"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Removing GCP dependencies, Mac data collection"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Strategic and operational dashboard updates"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="ThoughtSpot adoption"><span class="dot"></span><span class="sr">Capability</span></td></tr>
+      <tr><td class="when">FY25 Q4</td><td class="stage">5. Automation &amp; AI-Assisted Analytics</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data pipeline security, data quality analysis"><span class="dot"></span><span class="sr">Trust</span></td><td class="p off"><span class="dot"></span><span class="sr">Foundations: not covered</span></td><td class="p on" title="Support case AI summaries, KPI development and automation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q1</td><td class="stage">6. AI Decision Support &amp; Device Intelligence</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data Quality KPI"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Disaster recovery and crisis prevention operational procedures"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="AI-enabled Support Case Q&amp;A, Device Performance Score"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q2</td><td class="stage">7. Predictive &amp; Prescriptive Analytics</td><td class="p on" title="Laptop refresh recommendations; result: better stock planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="AI assistant accuracy"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Snowflake staging (pre-production) environment"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Forecasting, Click2Chat KPI dashboards"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q3</td><td class="stage">8. AI Scale, Resiliency &amp; Refresh Expansion</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data quality KPIs for support ticket data, dbt documentation for data lineage"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Fleet migration, AI assistant resiliency"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="AI-written summaries of Windows device KPIs, AI-enabled dashboard creation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q4</td><td class="stage">9. Persona-Based Decisioning &amp; AI-Enabled BI</td><td class="p on" title="Result: improve refresh strategy and investment planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="Continued data quality KPIs"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Splunk device observability ingestion"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Persona profiles, laptop forecasting, AI-enabled BI"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">Stages covered, out of 9</td><td class="p">3</td><td class="p">8</td><td class="p">8</td><td class="p">8</td><td class="p">4</td></tr></tfoot>
+  </table>
+  <details class="why"><summary>See the wording behind each dot</summary>
+    <ul>
+      <li><strong>1. Foundation, KPI Reporting &amp; Early Self-Service</strong> <span class="w"><em>Value:</em> Executive KPI metrics.</span> <span class="w"><em>Trust:</em> Security; result: trusted reporting.</span> <span class="w"><em>Foundations:</em> Data integration.</span> <span class="w"><em>Insight:</em> ThoughtSpot self-service analytics, operational reporting.</span> <span class="w"><em>Capability:</em> Result: DSI became a central analytics capability.</span></li>
+      <li><strong>2. Trusted Data Foundations &amp; Governance</strong> <span class="w"><em>Trust:</em> Data governance.</span> <span class="w"><em>Foundations:</em> Snowflake data ingestion standards, dbt migration.</span> <span class="w"><em>Capability:</em> Result: DSI shifted from reporting delivery to a data product and operations capability.</span></li>
+      <li><strong>3. Operational Excellence &amp; Scale</strong> <span class="w"><em>Foundations:</em> dbt integration with pipeline monitoring, Snowflake resiliency.</span> <span class="w"><em>Insight:</em> Automated data-driven alerts, KPI dashboard simplification.</span> <span class="w"><em>Capability:</em> ThoughtSpot expansion; result: better adoption.</span></li>
+      <li><strong>4. KPI Maturity &amp; Platform Simplification</strong> <span class="w"><em>Trust:</em> KPI consistency.</span> <span class="w"><em>Foundations:</em> Removing GCP dependencies, Mac data collection.</span> <span class="w"><em>Insight:</em> Strategic and operational dashboard updates.</span> <span class="w"><em>Capability:</em> ThoughtSpot adoption.</span></li>
+      <li><strong>5. Automation &amp; AI-Assisted Analytics</strong> <span class="w"><em>Trust:</em> Data pipeline security, data quality analysis.</span> <span class="w"><em>Insight:</em> Support case AI summaries, KPI development and automation.</span></li>
+      <li><strong>6. AI Decision Support &amp; Device Intelligence</strong> <span class="w"><em>Trust:</em> Data Quality KPI.</span> <span class="w"><em>Foundations:</em> Disaster recovery and crisis prevention operational procedures.</span> <span class="w"><em>Insight:</em> AI-enabled Support Case Q&amp;A, Device Performance Score.</span></li>
+      <li><strong>7. Predictive &amp; Prescriptive Analytics</strong> <span class="w"><em>Value:</em> Laptop refresh recommendations; result: better stock planning.</span> <span class="w"><em>Trust:</em> AI assistant accuracy.</span> <span class="w"><em>Foundations:</em> Snowflake staging (pre-production) environment.</span> <span class="w"><em>Insight:</em> Forecasting, Click2Chat KPI dashboards.</span></li>
+      <li><strong>8. AI Scale, Resiliency &amp; Refresh Expansion</strong> <span class="w"><em>Trust:</em> Data quality KPIs for support ticket data, dbt documentation for data lineage.</span> <span class="w"><em>Foundations:</em> Fleet migration, AI assistant resiliency.</span> <span class="w"><em>Insight:</em> AI-written summaries of Windows device KPIs, AI-enabled dashboard creation.</span></li>
+      <li><strong>9. Persona-Based Decisioning &amp; AI-Enabled BI</strong> <span class="w"><em>Value:</em> Result: improve refresh strategy and investment planning.</span> <span class="w"><em>Trust:</em> Continued data quality KPIs.</span> <span class="w"><em>Foundations:</em> Splunk device observability ingestion.</span> <span class="w"><em>Insight:</em> Persona profiles, laptop forecasting, AI-enabled BI.</span></li>
+    </ul>
+  </details>
+
+  <div class="pair">
+    <div>
+      <h3>On your page: stages covering each point</h3>
+      <div class="bars">
+      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:33.3%"></span></span><span class="v">3 of 9</span></div>
+      <div class="bar"><span>Trust</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
+      <div class="bar"><span>Foundations</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
+      <div class="bar"><span>Insight</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
+      <div class="bar"><span>Capability</span><span class="track"><span class="fill" style="width:44.4%"></span></span><span class="v">4 of 9</span></div>
+      </div>
+      <p class="small">Out of the 9 stages on your Data Strategy &amp; Evolution page.</p>
+    </div>
+    <div>
+      <h3>In your files: evidence lines per point</h3>
+      <div class="bars">
+      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
+      <div class="bar"><span>Trust</span><span class="track"><span class="fill" style="width:70.6%"></span></span><span class="v">12 lines</span></div>
+      <div class="bar"><span>Foundations</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
+      <div class="bar"><span>Insight</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">17 lines</span></div>
+      <div class="bar"><span>Capability</span><span class="track"><span class="fill" style="width:94.1%"></span></span><span class="v">16 lines</span></div>
+      </div>
+      <p class="small">Lines of evidence in the 5 points above, from your Master Resume, STAR Skills, Additional Evidence and page.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="k">What this tells you</div>
+    <ul>
+      <li>The page shows what you built. Trust, Foundations and Insight each show in 8 of 9 stages.</li>
+      <li>Value shows in 3 of 9 stages, and the page carries no numbers. Bring them from your Master Resume and STAR Skills: $11M+ value cases, $4.3M productivity savings, 27 KPIs to 100%, 326% self-service growth, 4 days to near instant.</li>
+      <li>Capability shows in the first 4 stages only (to FY25 Q2), as adoption and the operating model shift. It is thin on the page, not in your files: point 5 has 16 lines.</li>
+      <li>Bring Capability from your Master Resume, STAR Skills and Additional Evidence: new data function, operating model, hiring, mentoring leaders, analyst community, adoption campaigns. A Head of Data panel will ask about it.</li>
+    </ul>
+  </div>
+  <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a><span class="sep">|</span>STAR Skills<span class="sep">|</span>Additional Evidence</div>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<section id="dmbok">
+  <details class="sec" open><summary><h2>DAMA DMBOK: how your practice maps</h2></summary>
+  <p>Never claim the framework. Use it as a shared language. DMBOK 2nd edition is current; DMBOK 3.0 is in progress.</p>
+  <table class="dmbok">
+    <thead><tr><th>DMBOK knowledge area</th><th>What you did at Cisco</th></tr></thead>
+    <tbody>
+      <tr><td>Data Governance</td><td>Established data ownership and stewardship; GRC mapping with Infosec and internal audit</td></tr>
+      <tr><td>Data Architecture</td><td>Set direction for the Snowflake layers: pre-processing, dbt transformation, business-ready</td></tr>
+      <tr><td>Data Modeling &amp; Design</td><td>Star schemas in Power BI and ThoughtSpot; business-ready views in Snowflake</td></tr>
+      <tr><td>Data Storage &amp; Operations</td><td>Data Diet, 42% volume cut, job failure alerts, disaster recovery procedures</td></tr>
+      <tr><td>Data Security</td><td>S3 sharing replaced shared credentials; CyberArk secrets management; pipeline security</td></tr>
+      <tr><td>Data Integration &amp; Interoperability</td><td>Led engineers ingesting 25+ sources via APIs (Workday, Intune, Jamf, Meraki)</td></tr>
+      <tr><td>Documents &amp; Content <span class="thin">Thin</span></td><td>DSI SharePoint sites, Confluence documentation</td></tr>
+      <tr><td>Reference &amp; Master Data <span class="thin">Thin</span></td><td>Matched employee records across HR systems in the Splunk and Meraki migrations</td></tr>
+      <tr><td>Data Warehousing &amp; BI</td><td>Snowflake, Power BI, ThoughtSpot</td></tr>
+      <tr><td>Metadata</td><td>dbt Docs lineage and catalogue, moved from Alation</td></tr>
+      <tr><td>Data Quality</td><td>27 KPIs to 100%, tripwires, yaml tests, Data Quality KPI</td></tr>
+    </tbody>
+  </table>
+  <div class="say"><div class="k">Line to use</div>"I haven't worked to DMBOK formally. Mapped against its 11 areas, my Cisco practice touches all of them, with Documents &amp; Content and Reference &amp; Master Data the thinnest. I'd use it as the common language with your governance team."</div>
+  <div class="refs"><strong>References:</strong>
+    <a target="_blank" rel="noopener" href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/" title="DAMA Data Management Body of Knowledge (DAMA-DMBOK), DAMA International">DAMA: DMBOK framework</a><span class="sep">|</span>
+    <a target="_blank" rel="noopener" href="https://www.dataversity.net/articles/what-is-the-data-management-body-of-knowledge-dmbok/" title="What Is the Data Management Body of Knowledge (DMBOK)?, DATAVERSITY">DATAVERSITY: 11 knowledge areas</a><span class="sep">|</span>STAR Skills<span class="sep">|</span>Additional Evidence
+  </div>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<section id="gaps">
+  <details class="sec" open><summary><h2>Gaps to handle</h2></summary>
+  <div class="gaps">
+    <div class="g"><div class="t">DAMA DMBOK</div><p>No experience. Use the map above.</p></div>
+    <div class="g"><div class="t">Team size</div><p>Up to 5 plus up to 3 offshore. Lead with outcomes and the leaders you developed.</p></div>
+    <div class="g"><div class="t">Architecture</div><p>Technically fluent leader, not an enterprise architect.</p></div>
+    <div class="g"><div class="t">Qualifications</div><p>Bachelor of Arts. Lead with certifications and 13+ years of practice.</p></div>
+    <div class="g wide"><div class="t">Healthcare</div><p>No health data on file. Make no industry claims. Health information is sensitive information under the Privacy Act 1988 (Cth), and NSW also has the Health Records and Information Privacy Act 2002 with 15 Health Privacy Principles. Ask whether clinical data is in scope or only corporate data.</p></div>
+  </div>
+  <div class="refs"><strong>References:</strong>
+    <a target="_blank" rel="noopener" href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers/guide-to-health-privacy" title="Guide to health privacy, Office of the Australian Information Commissioner">OAIC: health privacy guide</a><span class="sep">|</span>
+    <a target="_blank" rel="noopener" href="https://www.legislation.gov.au/C2004A03712/latest/text" title="Privacy Act 1988 (Cth), Federal Register of Legislation">Federal Register: Privacy Act 1988</a><span class="sep">|</span>
+    <a target="_blank" rel="noopener" href="https://www.ipc.nsw.gov.au/privacy/nsw-privacy-laws" title="NSW Privacy Laws, Information and Privacy Commission NSW">IPC NSW: privacy laws</a><span class="sep">|</span>Evidence Match (15 Dec 2026)
+  </div>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<section id="refs">
+  <details class="sec" open><summary><h2>References</h2></summary>
+  <p class="small">All links opened on 18 Dec 2026, except where noted.</p>
+  <table class="reflist">
+    <thead><tr><th>Topic</th><th>Link</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>Data strategy</td><td><a target="_blank" rel="noopener" href="https://www.ibm.com/think/topics/data-strategy">IBM: What is a data strategy?</a></td><td>Plain definition and components</td></tr>
+      <tr><td>Data strategy</td><td><a target="_blank" rel="noopener" href="https://aws.amazon.com/what-is/data-strategy/">AWS: What is data strategy?</a></td><td>Definition from a platform view</td></tr>
+      <tr><td>Data strategy</td><td><a target="_blank" rel="noopener" href="https://hbr.org/2017/05/whats-your-data-strategy">HBR: What's Your Data Strategy?</a></td><td>Defence vs offence framing (may need an HBR login for the full text)</td></tr>
+      <tr><td>Prioritisation</td><td><a target="_blank" rel="noopener" href="https://framework.scaledagile.com/wsjf/">Scaled Agile: WSJF</a></td><td>The method behind your roadmap ranking (full article needs a login)</td></tr>
+      <tr><td>Governance</td><td><a target="_blank" rel="noopener" href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International: DAMA-DMBOK</a></td><td>The official framework page</td></tr>
+      <tr><td>Governance</td><td><a target="_blank" rel="noopener" href="https://www.dataversity.net/articles/what-is-the-data-management-body-of-knowledge-dmbok/">DATAVERSITY: What is the DMBOK?</a></td><td>The 11 knowledge areas in one list</td></tr>
+      <tr><td>Health privacy</td><td><a target="_blank" rel="noopener" href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers/guide-to-health-privacy">OAIC: Guide to health privacy</a></td><td>Federal rules for health information</td></tr>
+      <tr><td>Health privacy</td><td><a target="_blank" rel="noopener" href="https://www.legislation.gov.au/C2004A03712/latest/text">Privacy Act 1988 (Cth)</a></td><td>The Act itself</td></tr>
+      <tr><td>Health privacy</td><td><a target="_blank" rel="noopener" href="https://www.ipc.nsw.gov.au/privacy/nsw-privacy-laws">IPC: NSW privacy laws</a></td><td>NSW rules and the Health Privacy Principles</td></tr>
+      <tr><td>Health privacy</td><td><a target="_blank" rel="noopener" href="https://legislation.nsw.gov.au/view/html/inforce/current/act-2002-071">Health Records and Information Privacy Act 2002 (NSW)</a></td><td>The NSW Act. Not checked: the site's robot check blocked the test, so open it yourself</td></tr>
+      <tr><td>The role</td><td><a target="_blank" rel="noopener" href="https://www.hays.com.au/job-detail/head-of-data--nsw---sydney-cbd_3033679">Hays listing, Ref 3033679</a></td><td>Still live on 18 Dec 2026</td></tr>
+      <tr><td>Your page</td><td><a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/">Data Strategy &amp; Evolution</a></td><td>Your roadmap evidence</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Local sources: Master Resume (4 Dec 2026), Job Ad and Evidence Match (15 Dec 2026), STAR Skills (16 Dec 2026), Additional Evidence (18 Dec 2026), Stocktake of Professional Achievements.</p>
+  <span class="top"><a href="#top">Back to top</a></span>
+  </details>
+</section>
+
+<footer class="footer">
+  <p><strong>Match labels.</strong> Strong match: evidence on file covers the point. Partial: covered with a limit, stated beside it. Gap: no evidence on file, never claim it.</p>
+  <p>The 5 points and the DMBOK map are a prep structure, not a published framework. The side by side coverage is a reading of each stage's feature list and result line on your page. The "15 Health Privacy Principles" figure comes from a search result quoting the IPC, not from a page opened in full.</p>
+  <p>Prepared 18 Dec 2026 • v1.4 • Private prep document, not for sharing.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  try{
+    var all=[].slice.call(document.querySelectorAll('details.sec, details.pt'));
+    var btn=document.getElementById('toggleAll');
+    /* phones: the five points start closed; desktop: open once their section is opened */
+    if(window.matchMedia && window.matchMedia('(max-width:767px)').matches){ [].forEach.call(document.querySelectorAll('details.pt'),function(d){ d.open=false; }); }
+    function openFor(el){
+      var d = el.tagName==='SECTION' ? el.querySelector('details.sec') : el;
+      while(d){ if(d.tagName==='DETAILS') d.open=true; d=d.parentElement; }
+    }
+    function target(id){ return id && id!=='top' ? document.getElementById(id) : null; }
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if(!a) return;
+      var el=target(a.getAttribute('href').slice(1));
+      if(el) openFor(el);
+    });
+    function fromHash(){ var el=target(location.hash.slice(1)); if(el){ openFor(el); el.scrollIntoView(); } }
+    window.addEventListener('hashchange',fromHash); fromHash();
+    function setAll(open){
+      all.forEach(function(d){ d.open=open; });
+      if(btn){ btn.textContent = open ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', open ? 'true' : 'false'); }
+    }
+    if(btn) btn.addEventListener('click',function(){ setAll(btn.getAttribute('aria-pressed')!=='true'); });
+    window.addEventListener('beforeprint',function(){ setAll(true); });
+  }catch(e){ /* every section still opens with a tap if the script fails */ }
+})();
+</script>
+</body>
+</html>
