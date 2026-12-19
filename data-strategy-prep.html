@@ -72,6 +72,16 @@ li{margin:.4rem 0}
 .tile .t{font-weight:700}
 .tile .q{font-size:.82rem;font-weight:300;color:var(--muted);flex:1}
 
+.badge.start{color:#fff;background:var(--accent)}
+html[data-theme="dark"] .badge.start{color:#0c0e10}
+@media screen and (prefers-color-scheme:dark){html:not([data-theme="light"]) .badge.start{color:#0c0e10}}
+.drive{list-style:none;margin:1.1rem 0 .9rem;padding:0;display:grid;gap:.6rem}
+.drive li{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem}
+.drive li>span:last-child{padding-top:.25rem}
+.drive .l{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+html[data-theme="dark"] .drive .l{color:#0c0e10}
+@media screen and (prefers-color-scheme:dark){html:not([data-theme="light"]) .drive .l{color:#0c0e10}}
+
 /* point detail */
 details.pt{border:1px solid var(--line);border-radius:10px;margin:0 0 1.4rem;background:var(--paper)}
 details.pt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;min-height:44px}
@@ -227,7 +237,7 @@ section{padding-top:1.6rem}
   <h1>Data Strategy Prep: <span>Head of Data &amp; Analytics</span></h1>
   <p class="sub">A 5 point Data Strategy template, set beside your Master Resume, STAR Skills and Data Strategy &amp; Evolution page. Hays role, client in Healthcare &amp; Medical, not named.</p>
   <div class="meta">
-    <span>Prepared 18 Dec 2026 • v1.5</span>
+    <span>Prepared 18 Dec 2026 • v1.6</span>
     <span>Candidate: Adam Aziz</span>
     <span>Salary: $185,000 + super</span>
     <span>Match labels: Strong match, Partial, Gap</span>
@@ -236,7 +246,7 @@ section{padding-top:1.6rem}
 
 <nav class="nav" aria-label="On this page">
   <a href="#what">What is a Data Strategy?</a>
-  <a href="#five">The 5 points</a>
+  <a href="#five">DRIVE</a>
   <a href="#roadmap">Roadmap</a>
   <a href="#side">Side by side</a>
   <a href="#dmbok">DAMA DMBOK map</a>
@@ -254,7 +264,7 @@ section{padding-top:1.6rem}
     <div class="k">Definition</div>
     <p>A data strategy is the plan for how an organisation uses data to reach its <strong>business goals</strong>. It starts with the <strong>decisions and outcomes</strong> that matter most, then sets out what must be true to support them: data people trust, a platform that scales, analytics and AI that reach the decision, and a team and operating model to run it. It names <strong>owners, priorities and measures</strong>, and it is staged as a roadmap so value lands early and each phase de-risks the next. It is a business plan for data, not a technology shopping list.</p>
   </div>
-  <div class="say"><div class="k">Say it in one sentence</div>"A data strategy is a business plan for data: start with the decisions that matter, then build the trust, platform, insight and team to support them, which is how I took Cisco's analytics from fragmented reporting to AI-enabled decisioning."</div>
+  <div class="say"><div class="k">Say it in one sentence</div>"A data strategy is a business plan for data: start with the value the business needs, then build the data foundations, reliability, insight and enablement to deliver it, which is how I took Cisco's analytics from fragmented reporting to AI-enabled decisioning."</div>
   <div class="refs"><strong>References:</strong>
     <a target="_blank" rel="noopener" href="https://www.ibm.com/think/topics/data-strategy" title="What Is Data Strategy?, IBM Think">IBM: data strategy defined</a><span class="sep">|</span>
     <a target="_blank" rel="noopener" href="https://aws.amazon.com/what-is/data-strategy/" title="What is Data Strategy?, Amazon Web Services">AWS: data strategy explained</a><span class="sep">|</span>
@@ -264,58 +274,68 @@ section{padding-top:1.6rem}
 </section>
 
 <section id="five">
-  <details class="sec"><summary><h2>The 5 point template</h2></summary>
-  <p class="small">Each point sets the template beside your evidence.</p>
+  <details class="sec"><summary><h2>DRIVE: the 5 points</h2></summary>
+  <div class="say"><div class="k">Intro statement</div>"To be data-driven, a business needs DRIVE: Data foundations, Reliability, Insight, Value and Enablement."</div>
+  <ul class="drive">
+    <li><span class="l" aria-hidden="true">D</span><span><strong>Data foundations.</strong> One platform and a clear architecture, so every team works from the same data.</span></li>
+    <li><span class="l" aria-hidden="true">R</span><span><strong>Reliability.</strong> Governance, quality and security, so the numbers are right, consistent and protected.</span></li>
+    <li><span class="l" aria-hidden="true">I</span><span><strong>Insight.</strong> Reporting, analytics and AI that put answers in front of the people making the decisions.</span></li>
+    <li><span class="l" aria-hidden="true">V</span><span><strong>Value.</strong> Start with the business outcomes and decisions that matter, and rank every piece of work against them.</span></li>
+    <li><span class="l" aria-hidden="true">E</span><span><strong>Enablement.</strong> The people, skills and operating model that turn data into everyday use.</span></li>
+  </ul>
+  <p class="small">The word is DRIVE, but the strategy starts at V: the value the business needs. Each point below sets the template beside your evidence.</p>
   <div class="five">
-    <a class="tile" href="#p1"><span class="n">1</span><span class="t">Value</span><span class="q">Which decisions will data improve, and how will we know?</span><span><span class="badge strong">Strong match</span></span></a>
-    <a class="tile" href="#p2"><span class="n">2</span><span class="t">Trust</span><span class="q">Can people rely on the numbers, and is the data safe?</span><span><span class="badge strong">Strong match</span> <span class="badge gap">Gap: DMBOK</span></span></a>
-    <a class="tile" href="#p3"><span class="n">3</span><span class="t">Foundations</span><span class="q">Can the platform carry today's load and tomorrow's AI?</span><span><span class="badge partial">Partial</span></span></a>
-    <a class="tile" href="#p4"><span class="n">4</span><span class="t">Insight</span><span class="q">Does the data reach the decision, fast?</span><span><span class="badge strong">Strong match</span></span></a>
-    <a class="tile" href="#p5"><span class="n">5</span><span class="t">Capability</span><span class="q">Who runs it, and will people use it?</span><span><span class="badge partial">Partial</span></span></a>
+    <a class="tile" href="#p3"><span class="n">D</span><span class="t">Data foundations</span><span class="q">Can the platform carry today's load and tomorrow's AI?</span><span><span class="badge partial">Partial</span></span></a>
+    <a class="tile" href="#p2"><span class="n">R</span><span class="t">Reliability</span><span class="q">Can people rely on the numbers, and is the data safe?</span><span><span class="badge strong">Strong match</span> <span class="badge gap">Gap: DMBOK</span></span></a>
+    <a class="tile" href="#p4"><span class="n">I</span><span class="t">Insight</span><span class="q">Does the data reach the decision, fast?</span><span><span class="badge strong">Strong match</span></span></a>
+    <a class="tile" href="#p1"><span class="n">V</span><span class="t">Value</span><span class="q">Which decisions will data improve, and how will we know?</span><span><span class="badge start">Start here</span> <span class="badge strong">Strong match</span></span></a>
+    <a class="tile" href="#p5"><span class="n">E</span><span class="t">Enablement</span><span class="q">Who runs it, and will people use it?</span><span><span class="badge partial">Partial</span></span></a>
   </div>
 
-  <details class="pt" id="p1" open>
-    <summary><span class="n">1</span><span class="t">Value: outcomes and use cases</span><span class="badge strong">Strong match</span></summary>
+  <details class="pt" id="p3" open>
+    <summary><span class="n">D</span><span class="t">Data foundations: platform and architecture</span><span class="badge partial">Partial</span></summary>
     <div class="body">
       <div class="two">
         <div class="col tpl"><div class="k">The template</div>
-          <p class="q">Which decisions will data improve, and how will we know?</p>
+          <p class="q">Can the platform carry today's load and tomorrow's AI?</p>
           <ul>
-            <li>Link to the organisation's strategy</li>
-            <li>A ranked use case backlog (value vs effort)</li>
-            <li>A success KPI and target per use case</li>
-            <li>An executive sponsor</li>
+            <li>Target architecture</li>
+            <li>Source system integration</li>
+            <li>Warehouse layers</li>
+            <li>Environments and release</li>
+            <li>Resilience and recovery</li>
+            <li>Cost</li>
           </ul>
         </div>
         <div class="col ev"><div class="k">Your evidence</div>
           <div class="sub">Master Resume</div>
           <ul>
-            <li>Owned a multi-year analytics roadmap across KPIs, self-service, AI-enabled insights, data quality, governance, forecasting and commercial decisioning</li>
-            <li>$11M+ business value cases for IT programs, for senior leaders</li>
-            <li>$4.3M in productivity hours saved across 34.4K employees, through root-cause analysis of device crashes</li>
-            <li>$1M in global asset management charges avoided</li>
-            <li>Business value case accuracy improved by 80%</li>
-            <li>Performance-Based Refresh supports millions in potential asset management savings</li>
+            <li>Modernised data foundations across Snowflake and dbt: transformation, lineage, catalogue, quality and release practices</li>
+            <li>Warehouse volume down 42% and 517.2M stagnant rows removed, improving reliability for 200+ internal customers</li>
           </ul>
           <div class="sub">STAR Skills</div>
           <ul>
-            <li>FY planning themes, Jira Epics each with success metrics, WSJF ranking, quarterly roadmap presented to executives</li>
-            <li>M5 MacBook Air made the standard Mac: meets the needs of 87%+ of Mac users and is 23% cheaper than the M5 14-inch</li>
-            <li>ThoughtSpot capacity case: 2.9x better value, 65% lower cost per million rows</li>
+            <li>Unused datasets cut from 355 to 205 tables and views</li>
+            <li>dbt and GitHub release cycle: development, peer review, non-prod, yaml quality tests, then production. Fewer redeployments</li>
+            <li>Alation to dbt Docs to get more from existing licences</li>
+            <li>Aligned dashboard refresh schedules with warehouse import timings</li>
+            <li>Device telemetry collected through Splunk OpenTelemetry for Performance-Based Refresh</li>
+            <li>Next stage planned: dbt semantic layers for complex calculations (a plan, not delivered)</li>
           </ul>
           <div class="sub">Additional Evidence and your page</div>
           <ul>
-            <li>Stages 7 and 9 on your page end in stock planning and investment planning results</li>
+            <li>Led data engineers delivering a Snowflake and dbt platform from 25+ source systems via REST APIs (8 Dec 2026)</li>
+            <li>On your page: BusinessObjects retirement (stage 2), GCP removal (stage 4), disaster recovery procedures (stage 6), Snowflake staging environment (stage 7)</li>
           </ul>
         </div>
       </div>
-      <div class="say"><div class="k">Line to use</div>"I start with the decision, not the data. Every epic carried a success metric and was ranked with WSJF before it got capacity."</div>
-      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span><a target="_blank" rel="noopener" href="https://framework.scaledagile.com/wsjf/" title="Weighted Shortest Job First, Scaled Agile Framework knowledge base (full article needs a login)">Scaled Agile: WSJF</a></div>
+      <div class="say"><div class="k">Line to use</div>"I made the tooling calls on outcome, maintainability and cost, and led the engineers who built it." <span class="src">You set direction; your lead engineer built it.</span></div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence<span class="sep">|</span><a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a></div>
     </div>
   </details>
 
   <details class="pt" id="p2" open>
-    <summary><span class="n">2</span><span class="t">Trust: governance, quality and security</span><span class="badge strong">Strong match</span><span class="badge gap">Gap: DMBOK</span></summary>
+    <summary><span class="n">R</span><span class="t">Reliability: governance, quality and security</span><span class="badge strong">Strong match</span><span class="badge gap">Gap: DMBOK</span></summary>
     <div class="body">
       <div class="two">
         <div class="col tpl"><div class="k">The template</div>
@@ -357,50 +377,8 @@ section{padding-top:1.6rem}
     </div>
   </details>
 
-  <details class="pt" id="p3" open>
-    <summary><span class="n">3</span><span class="t">Foundations: platform and architecture</span><span class="badge partial">Partial</span></summary>
-    <div class="body">
-      <div class="two">
-        <div class="col tpl"><div class="k">The template</div>
-          <p class="q">Can the platform carry today's load and tomorrow's AI?</p>
-          <ul>
-            <li>Target architecture</li>
-            <li>Source system integration</li>
-            <li>Warehouse layers</li>
-            <li>Environments and release</li>
-            <li>Resilience and recovery</li>
-            <li>Cost</li>
-          </ul>
-        </div>
-        <div class="col ev"><div class="k">Your evidence</div>
-          <div class="sub">Master Resume</div>
-          <ul>
-            <li>Modernised data foundations across Snowflake and dbt: transformation, lineage, catalogue, quality and release practices</li>
-            <li>Warehouse volume down 42% and 517.2M stagnant rows removed, improving reliability for 200+ internal customers</li>
-          </ul>
-          <div class="sub">STAR Skills</div>
-          <ul>
-            <li>Unused datasets cut from 355 to 205 tables and views</li>
-            <li>dbt and GitHub release cycle: development, peer review, non-prod, yaml quality tests, then production. Fewer redeployments</li>
-            <li>Alation to dbt Docs to get more from existing licences</li>
-            <li>Aligned dashboard refresh schedules with warehouse import timings</li>
-            <li>Device telemetry collected through Splunk OpenTelemetry for Performance-Based Refresh</li>
-            <li>Next stage planned: dbt semantic layers for complex calculations (a plan, not delivered)</li>
-          </ul>
-          <div class="sub">Additional Evidence and your page</div>
-          <ul>
-            <li>Led data engineers delivering a Snowflake and dbt platform from 25+ source systems via REST APIs (8 Dec 2026)</li>
-            <li>On your page: BusinessObjects retirement (stage 2), GCP removal (stage 4), disaster recovery procedures (stage 6), Snowflake staging environment (stage 7)</li>
-          </ul>
-        </div>
-      </div>
-      <div class="say"><div class="k">Line to use</div>"I made the tooling calls on outcome, maintainability and cost, and led the engineers who built it." <span class="src">You set direction; your lead engineer built it.</span></div>
-      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span>Additional Evidence<span class="sep">|</span><a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a></div>
-    </div>
-  </details>
-
   <details class="pt" id="p4" open>
-    <summary><span class="n">4</span><span class="t">Insight: BI, analytics and AI</span><span class="badge strong">Strong match</span></summary>
+    <summary><span class="n">I</span><span class="t">Insight: BI, analytics and AI</span><span class="badge strong">Strong match</span></summary>
     <div class="body">
       <div class="two">
         <div class="col tpl"><div class="k">The template</div>
@@ -447,8 +425,48 @@ section{padding-top:1.6rem}
     </div>
   </details>
 
+  <details class="pt" id="p1" open>
+    <summary><span class="n">V</span><span class="t">Value: outcomes and use cases</span><span class="badge start">Start here</span><span class="badge strong">Strong match</span></summary>
+    <div class="body">
+      <div class="two">
+        <div class="col tpl"><div class="k">The template</div>
+          <p class="q">Which decisions will data improve, and how will we know?</p>
+          <ul>
+            <li>Link to the organisation's strategy</li>
+            <li>A ranked use case backlog (value vs effort)</li>
+            <li>A success KPI and target per use case</li>
+            <li>An executive sponsor</li>
+          </ul>
+        </div>
+        <div class="col ev"><div class="k">Your evidence</div>
+          <div class="sub">Master Resume</div>
+          <ul>
+            <li>Owned a multi-year analytics roadmap across KPIs, self-service, AI-enabled insights, data quality, governance, forecasting and commercial decisioning</li>
+            <li>$11M+ business value cases for IT programs, for senior leaders</li>
+            <li>$4.3M in productivity hours saved across 34.4K employees, through root-cause analysis of device crashes</li>
+            <li>$1M in global asset management charges avoided</li>
+            <li>Business value case accuracy improved by 80%</li>
+            <li>Performance-Based Refresh supports millions in potential asset management savings</li>
+          </ul>
+          <div class="sub">STAR Skills</div>
+          <ul>
+            <li>FY planning themes, Jira Epics each with success metrics, WSJF ranking, quarterly roadmap presented to executives</li>
+            <li>M5 MacBook Air made the standard Mac: meets the needs of 87%+ of Mac users and is 23% cheaper than the M5 14-inch</li>
+            <li>ThoughtSpot capacity case: 2.9x better value, 65% lower cost per million rows</li>
+          </ul>
+          <div class="sub">Additional Evidence and your page</div>
+          <ul>
+            <li>Stages 7 and 9 on your page end in stock planning and investment planning results</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><div class="k">Line to use</div>"I start with the decision, not the data. Every epic carried a success metric and was ranked with WSJF before it got capacity."</div>
+      <div class="refs"><strong>References:</strong> Master Resume (4 Dec 2026)<span class="sep">|</span>STAR Skills (16 Dec 2026)<span class="sep">|</span><a target="_blank" rel="noopener" href="https://framework.scaledagile.com/wsjf/" title="Weighted Shortest Job First, Scaled Agile Framework knowledge base (full article needs a login)">Scaled Agile: WSJF</a></div>
+    </div>
+  </details>
+
   <details class="pt" id="p5" open>
-    <summary><span class="n">5</span><span class="t">Capability: people, operating model and adoption</span><span class="badge partial">Partial</span></summary>
+    <summary><span class="n">E</span><span class="t">Enablement: people, operating model and adoption</span><span class="badge partial">Partial</span></summary>
     <div class="body">
       <div class="two">
         <div class="col tpl"><div class="k">The template</div>
@@ -517,31 +535,31 @@ section{padding-top:1.6rem}
   <details class="sec" open><summary><h2>Side by side: the 5 points vs the 9 stages on your page</h2></summary>
   <p class="small">This grid covers your Data Strategy &amp; Evolution page only, not your wider evidence. A point is marked where the stage's feature list or result line covers it.</p>
   <table class="matrix">
-    <thead><tr><th style="width:13%">When</th><th>Stage on your page</th><th class="p">Value</th><th class="p">Trust</th><th class="p">Foundations</th><th class="p">Insight</th><th class="p">Capability</th></tr></thead>
+    <thead><tr><th style="width:13%">When</th><th>Stage on your page</th><th class="p">Data foundations</th><th class="p">Reliability</th><th class="p">Insight</th><th class="p">Value</th><th class="p">Enablement</th></tr></thead>
     <tbody>
-      <tr><td class="when">FY23 Q2-Q4</td><td class="stage">1. Foundation, KPI Reporting &amp; Early Self-Service</td><td class="p on" title="Executive KPI metrics"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="Security; result: trusted reporting"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Data integration"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="ThoughtSpot self-service analytics, operational reporting"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="Result: DSI became a central analytics capability"><span class="dot"></span><span class="sr">Capability</span></td></tr>
-      <tr><td class="when">FY24 Q1-Q2</td><td class="stage">2. Trusted Data Foundations &amp; Governance</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data governance"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Snowflake data ingestion standards, dbt migration"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p off"><span class="dot"></span><span class="sr">Insight: not covered</span></td><td class="p on" title="Result: DSI shifted from reporting delivery to a data product and operations capability"><span class="dot"></span><span class="sr">Capability</span></td></tr>
-      <tr><td class="when">FY24 Q3-Q4</td><td class="stage">3. Operational Excellence &amp; Scale</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Trust: not covered</span></td><td class="p on" title="dbt integration with pipeline monitoring, Snowflake resiliency"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Automated data-driven alerts, KPI dashboard simplification"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="ThoughtSpot expansion; result: better adoption"><span class="dot"></span><span class="sr">Capability</span></td></tr>
-      <tr><td class="when">FY25 Q1-Q2</td><td class="stage">4. KPI Maturity &amp; Platform Simplification</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="KPI consistency"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Removing GCP dependencies, Mac data collection"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Strategic and operational dashboard updates"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="ThoughtSpot adoption"><span class="dot"></span><span class="sr">Capability</span></td></tr>
-      <tr><td class="when">FY25 Q4</td><td class="stage">5. Automation &amp; AI-Assisted Analytics</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data pipeline security, data quality analysis"><span class="dot"></span><span class="sr">Trust</span></td><td class="p off"><span class="dot"></span><span class="sr">Foundations: not covered</span></td><td class="p on" title="Support case AI summaries, KPI development and automation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
-      <tr><td class="when">FY26 Q1</td><td class="stage">6. AI Decision Support &amp; Device Intelligence</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data Quality KPI"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Disaster recovery and crisis prevention operational procedures"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="AI-enabled Support Case Q&amp;A, Device Performance Score"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
-      <tr><td class="when">FY26 Q2</td><td class="stage">7. Predictive &amp; Prescriptive Analytics</td><td class="p on" title="Laptop refresh recommendations; result: better stock planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="AI assistant accuracy"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Snowflake staging (pre-production) environment"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Forecasting, Click2Chat KPI dashboards"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
-      <tr><td class="when">FY26 Q3</td><td class="stage">8. AI Scale, Resiliency &amp; Refresh Expansion</td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Data quality KPIs for support ticket data, dbt documentation for data lineage"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Fleet migration, AI assistant resiliency"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="AI-written summaries of Windows device KPIs, AI-enabled dashboard creation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
-      <tr><td class="when">FY26 Q4</td><td class="stage">9. Persona-Based Decisioning &amp; AI-Enabled BI</td><td class="p on" title="Result: improve refresh strategy and investment planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="Continued data quality KPIs"><span class="dot"></span><span class="sr">Trust</span></td><td class="p on" title="Splunk device observability ingestion"><span class="dot"></span><span class="sr">Foundations</span></td><td class="p on" title="Persona profiles, laptop forecasting, AI-enabled BI"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Capability: not covered</span></td></tr>
+      <tr><td class="when">FY23 Q2-Q4</td><td class="stage">1. Foundation, KPI Reporting &amp; Early Self-Service</td><td class="p on" title="Data integration"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="Security; result: trusted reporting"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="ThoughtSpot self-service analytics, operational reporting"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="Executive KPI metrics"><span class="dot"></span><span class="sr">Value</span></td><td class="p on" title="Result: DSI became a central analytics capability"><span class="dot"></span><span class="sr">Enablement</span></td></tr>
+      <tr><td class="when">FY24 Q1-Q2</td><td class="stage">2. Trusted Data Foundations &amp; Governance</td><td class="p on" title="Snowflake data ingestion standards, dbt migration"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="Data governance"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p off"><span class="dot"></span><span class="sr">Insight: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="Result: DSI shifted from reporting delivery to a data product and operations capability"><span class="dot"></span><span class="sr">Enablement</span></td></tr>
+      <tr><td class="when">FY24 Q3-Q4</td><td class="stage">3. Operational Excellence &amp; Scale</td><td class="p on" title="dbt integration with pipeline monitoring, Snowflake resiliency"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p off"><span class="dot"></span><span class="sr">Reliability: not covered</span></td><td class="p on" title="Automated data-driven alerts, KPI dashboard simplification"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="ThoughtSpot expansion; result: better adoption"><span class="dot"></span><span class="sr">Enablement</span></td></tr>
+      <tr><td class="when">FY25 Q1-Q2</td><td class="stage">4. KPI Maturity &amp; Platform Simplification</td><td class="p on" title="Removing GCP dependencies, Mac data collection"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="KPI consistency"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="Strategic and operational dashboard updates"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p on" title="ThoughtSpot adoption"><span class="dot"></span><span class="sr">Enablement</span></td></tr>
+      <tr><td class="when">FY25 Q4</td><td class="stage">5. Automation &amp; AI-Assisted Analytics</td><td class="p off"><span class="dot"></span><span class="sr">Data foundations: not covered</span></td><td class="p on" title="Data pipeline security, data quality analysis"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="Support case AI summaries, KPI development and automation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Enablement: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q1</td><td class="stage">6. AI Decision Support &amp; Device Intelligence</td><td class="p on" title="Disaster recovery and crisis prevention operational procedures"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="Data Quality KPI"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="AI-enabled Support Case Q&amp;A, Device Performance Score"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Enablement: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q2</td><td class="stage">7. Predictive &amp; Prescriptive Analytics</td><td class="p on" title="Snowflake staging (pre-production) environment"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="AI assistant accuracy"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="Forecasting, Click2Chat KPI dashboards"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="Laptop refresh recommendations; result: better stock planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p off"><span class="dot"></span><span class="sr">Enablement: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q3</td><td class="stage">8. AI Scale, Resiliency &amp; Refresh Expansion</td><td class="p on" title="Fleet migration, AI assistant resiliency"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="Data quality KPIs for support ticket data, dbt documentation for data lineage"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="AI-written summaries of Windows device KPIs, AI-enabled dashboard creation"><span class="dot"></span><span class="sr">Insight</span></td><td class="p off"><span class="dot"></span><span class="sr">Value: not covered</span></td><td class="p off"><span class="dot"></span><span class="sr">Enablement: not covered</span></td></tr>
+      <tr><td class="when">FY26 Q4</td><td class="stage">9. Persona-Based Decisioning &amp; AI-Enabled BI</td><td class="p on" title="Splunk device observability ingestion"><span class="dot"></span><span class="sr">Data foundations</span></td><td class="p on" title="Continued data quality KPIs"><span class="dot"></span><span class="sr">Reliability</span></td><td class="p on" title="Persona profiles, laptop forecasting, AI-enabled BI"><span class="dot"></span><span class="sr">Insight</span></td><td class="p on" title="Result: improve refresh strategy and investment planning"><span class="dot"></span><span class="sr">Value</span></td><td class="p off"><span class="dot"></span><span class="sr">Enablement: not covered</span></td></tr>
     </tbody>
-    <tfoot><tr><td colspan="2">Stages covered, out of 9</td><td class="p">3</td><td class="p">8</td><td class="p">8</td><td class="p">8</td><td class="p">4</td></tr></tfoot>
+    <tfoot><tr><td colspan="2">Stages covered, out of 9</td><td class="p">8</td><td class="p">8</td><td class="p">8</td><td class="p">3</td><td class="p">4</td></tr></tfoot>
   </table>
   <details class="why"><summary>See the wording behind each dot</summary>
     <ul>
-      <li><strong>1. Foundation, KPI Reporting &amp; Early Self-Service</strong> <span class="w"><em>Value:</em> Executive KPI metrics.</span> <span class="w"><em>Trust:</em> Security; result: trusted reporting.</span> <span class="w"><em>Foundations:</em> Data integration.</span> <span class="w"><em>Insight:</em> ThoughtSpot self-service analytics, operational reporting.</span> <span class="w"><em>Capability:</em> Result: DSI became a central analytics capability.</span></li>
-      <li><strong>2. Trusted Data Foundations &amp; Governance</strong> <span class="w"><em>Trust:</em> Data governance.</span> <span class="w"><em>Foundations:</em> Snowflake data ingestion standards, dbt migration.</span> <span class="w"><em>Capability:</em> Result: DSI shifted from reporting delivery to a data product and operations capability.</span></li>
-      <li><strong>3. Operational Excellence &amp; Scale</strong> <span class="w"><em>Foundations:</em> dbt integration with pipeline monitoring, Snowflake resiliency.</span> <span class="w"><em>Insight:</em> Automated data-driven alerts, KPI dashboard simplification.</span> <span class="w"><em>Capability:</em> ThoughtSpot expansion; result: better adoption.</span></li>
-      <li><strong>4. KPI Maturity &amp; Platform Simplification</strong> <span class="w"><em>Trust:</em> KPI consistency.</span> <span class="w"><em>Foundations:</em> Removing GCP dependencies, Mac data collection.</span> <span class="w"><em>Insight:</em> Strategic and operational dashboard updates.</span> <span class="w"><em>Capability:</em> ThoughtSpot adoption.</span></li>
-      <li><strong>5. Automation &amp; AI-Assisted Analytics</strong> <span class="w"><em>Trust:</em> Data pipeline security, data quality analysis.</span> <span class="w"><em>Insight:</em> Support case AI summaries, KPI development and automation.</span></li>
-      <li><strong>6. AI Decision Support &amp; Device Intelligence</strong> <span class="w"><em>Trust:</em> Data Quality KPI.</span> <span class="w"><em>Foundations:</em> Disaster recovery and crisis prevention operational procedures.</span> <span class="w"><em>Insight:</em> AI-enabled Support Case Q&amp;A, Device Performance Score.</span></li>
-      <li><strong>7. Predictive &amp; Prescriptive Analytics</strong> <span class="w"><em>Value:</em> Laptop refresh recommendations; result: better stock planning.</span> <span class="w"><em>Trust:</em> AI assistant accuracy.</span> <span class="w"><em>Foundations:</em> Snowflake staging (pre-production) environment.</span> <span class="w"><em>Insight:</em> Forecasting, Click2Chat KPI dashboards.</span></li>
-      <li><strong>8. AI Scale, Resiliency &amp; Refresh Expansion</strong> <span class="w"><em>Trust:</em> Data quality KPIs for support ticket data, dbt documentation for data lineage.</span> <span class="w"><em>Foundations:</em> Fleet migration, AI assistant resiliency.</span> <span class="w"><em>Insight:</em> AI-written summaries of Windows device KPIs, AI-enabled dashboard creation.</span></li>
-      <li><strong>9. Persona-Based Decisioning &amp; AI-Enabled BI</strong> <span class="w"><em>Value:</em> Result: improve refresh strategy and investment planning.</span> <span class="w"><em>Trust:</em> Continued data quality KPIs.</span> <span class="w"><em>Foundations:</em> Splunk device observability ingestion.</span> <span class="w"><em>Insight:</em> Persona profiles, laptop forecasting, AI-enabled BI.</span></li>
+      <li><strong>1. Foundation, KPI Reporting &amp; Early Self-Service</strong> <span class="w"><em>Data foundations:</em> Data integration.</span> <span class="w"><em>Reliability:</em> Security; result: trusted reporting.</span> <span class="w"><em>Insight:</em> ThoughtSpot self-service analytics, operational reporting.</span> <span class="w"><em>Value:</em> Executive KPI metrics.</span> <span class="w"><em>Enablement:</em> Result: DSI became a central analytics capability.</span></li>
+      <li><strong>2. Trusted Data Foundations &amp; Governance</strong> <span class="w"><em>Data foundations:</em> Snowflake data ingestion standards, dbt migration.</span> <span class="w"><em>Reliability:</em> Data governance.</span> <span class="w"><em>Enablement:</em> Result: DSI shifted from reporting delivery to a data product and operations capability.</span></li>
+      <li><strong>3. Operational Excellence &amp; Scale</strong> <span class="w"><em>Data foundations:</em> dbt integration with pipeline monitoring, Snowflake resiliency.</span> <span class="w"><em>Insight:</em> Automated data-driven alerts, KPI dashboard simplification.</span> <span class="w"><em>Enablement:</em> ThoughtSpot expansion; result: better adoption.</span></li>
+      <li><strong>4. KPI Maturity &amp; Platform Simplification</strong> <span class="w"><em>Data foundations:</em> Removing GCP dependencies, Mac data collection.</span> <span class="w"><em>Reliability:</em> KPI consistency.</span> <span class="w"><em>Insight:</em> Strategic and operational dashboard updates.</span> <span class="w"><em>Enablement:</em> ThoughtSpot adoption.</span></li>
+      <li><strong>5. Automation &amp; AI-Assisted Analytics</strong> <span class="w"><em>Reliability:</em> Data pipeline security, data quality analysis.</span> <span class="w"><em>Insight:</em> Support case AI summaries, KPI development and automation.</span></li>
+      <li><strong>6. AI Decision Support &amp; Device Intelligence</strong> <span class="w"><em>Data foundations:</em> Disaster recovery and crisis prevention operational procedures.</span> <span class="w"><em>Reliability:</em> Data Quality KPI.</span> <span class="w"><em>Insight:</em> AI-enabled Support Case Q&amp;A, Device Performance Score.</span></li>
+      <li><strong>7. Predictive &amp; Prescriptive Analytics</strong> <span class="w"><em>Data foundations:</em> Snowflake staging (pre-production) environment.</span> <span class="w"><em>Reliability:</em> AI assistant accuracy.</span> <span class="w"><em>Insight:</em> Forecasting, Click2Chat KPI dashboards.</span> <span class="w"><em>Value:</em> Laptop refresh recommendations; result: better stock planning.</span></li>
+      <li><strong>8. AI Scale, Resiliency &amp; Refresh Expansion</strong> <span class="w"><em>Data foundations:</em> Fleet migration, AI assistant resiliency.</span> <span class="w"><em>Reliability:</em> Data quality KPIs for support ticket data, dbt documentation for data lineage.</span> <span class="w"><em>Insight:</em> AI-written summaries of Windows device KPIs, AI-enabled dashboard creation.</span></li>
+      <li><strong>9. Persona-Based Decisioning &amp; AI-Enabled BI</strong> <span class="w"><em>Data foundations:</em> Splunk device observability ingestion.</span> <span class="w"><em>Reliability:</em> Continued data quality KPIs.</span> <span class="w"><em>Insight:</em> Persona profiles, laptop forecasting, AI-enabled BI.</span> <span class="w"><em>Value:</em> Result: improve refresh strategy and investment planning.</span></li>
     </ul>
   </details>
 
@@ -549,22 +567,22 @@ section{padding-top:1.6rem}
     <div>
       <h3>On your page: stages covering each point</h3>
       <div class="bars">
-      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:33.3%"></span></span><span class="v">3 of 9</span></div>
-      <div class="bar"><span>Trust</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
-      <div class="bar"><span>Foundations</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
+      <div class="bar"><span>Data foundations</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
+      <div class="bar"><span>Reliability</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
       <div class="bar"><span>Insight</span><span class="track"><span class="fill" style="width:88.9%"></span></span><span class="v">8 of 9</span></div>
-      <div class="bar"><span>Capability</span><span class="track"><span class="fill" style="width:44.4%"></span></span><span class="v">4 of 9</span></div>
+      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:33.3%"></span></span><span class="v">3 of 9</span></div>
+      <div class="bar"><span>Enablement</span><span class="track"><span class="fill" style="width:44.4%"></span></span><span class="v">4 of 9</span></div>
       </div>
       <p class="small">Out of the 9 stages on your Data Strategy &amp; Evolution page.</p>
     </div>
     <div>
       <h3>In your files: evidence lines per point</h3>
       <div class="bars">
-      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
-      <div class="bar"><span>Trust</span><span class="track"><span class="fill" style="width:70.6%"></span></span><span class="v">12 lines</span></div>
-      <div class="bar"><span>Foundations</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
+      <div class="bar"><span>Data foundations</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
+      <div class="bar"><span>Reliability</span><span class="track"><span class="fill" style="width:70.6%"></span></span><span class="v">12 lines</span></div>
       <div class="bar"><span>Insight</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">17 lines</span></div>
-      <div class="bar"><span>Capability</span><span class="track"><span class="fill" style="width:94.1%"></span></span><span class="v">16 lines</span></div>
+      <div class="bar"><span>Value</span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="v">10 lines</span></div>
+      <div class="bar"><span>Enablement</span><span class="track"><span class="fill" style="width:94.1%"></span></span><span class="v">16 lines</span></div>
       </div>
       <p class="small">Lines of evidence in the 5 points above, from your Master Resume, STAR Skills, Additional Evidence and page.</p>
     </div>
@@ -573,10 +591,10 @@ section{padding-top:1.6rem}
   <div class="callout">
     <div class="k">What this tells you</div>
     <ul>
-      <li>The page shows what you built. Trust, Foundations and Insight each show in 8 of 9 stages.</li>
+      <li>The page shows what you built. Data foundations, Reliability and Insight each show in 8 of 9 stages.</li>
       <li>Value shows in 3 of 9 stages, and the page carries no numbers. Bring them from your Master Resume and STAR Skills: $11M+ value cases, $4.3M productivity savings, 27 KPIs to 100%, 326% self-service growth, 4 days to near instant.</li>
-      <li>Capability shows in the first 4 stages only (to FY25 Q2), as adoption and the operating model shift. It is thin on the page, not in your files: point 5 has 16 lines.</li>
-      <li>Bring Capability from your Master Resume, STAR Skills and Additional Evidence: new data function, operating model, hiring, mentoring leaders, analyst community, adoption campaigns. A Head of Data panel will ask about it.</li>
+      <li>Enablement shows in the first 4 stages only (to FY25 Q2), as adoption and the operating model shift. It is thin on the page, not in your files: Enablement has 16 lines.</li>
+      <li>Bring Enablement from your Master Resume, STAR Skills and Additional Evidence: new data function, operating model, hiring, mentoring leaders, analyst community, adoption campaigns. A Head of Data panel will ask about it.</li>
     </ul>
   </div>
   <div class="refs"><strong>References:</strong> <a target="_blank" rel="noopener" href="https://adamaziz1979.github.io/dsi_evolution/" title="Data Strategy &amp; Evolution Timeline, Adam Aziz, reference view 10 Sep 2026">Adam Aziz: Data Strategy &amp; Evolution</a><span class="sep">|</span>STAR Skills<span class="sep">|</span>Additional Evidence</div>
@@ -658,7 +676,7 @@ section{padding-top:1.6rem}
 <footer class="footer">
   <p><strong>Match labels.</strong> Strong match: evidence on file covers the point. Partial: covered with a limit, stated beside it. Gap: no evidence on file, never claim it.</p>
   <p>The 5 points and the DMBOK map are a prep structure, not a published framework. The side by side coverage is a reading of each stage's feature list and result line on your page. The "15 Health Privacy Principles" figure comes from a search result quoting the IPC, not from a page opened in full.</p>
-  <p>Prepared 18 Dec 2026 • v1.5 • Private prep document, not for sharing.</p>
+  <p>Prepared 18 Dec 2026 • v1.6 • Private prep document, not for sharing.</p>
 </footer>
 </main>
 
